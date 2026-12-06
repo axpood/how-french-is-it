@@ -5,8 +5,8 @@ export interface RankingRow {
   label: string;
   value: number;
   href: string;
-  /** Accessible name of the link, e.g. "Motor vehicles: 23.8%. Open in the Explorer". */
-  linkLabel: string;
+  /** Extra words for screen readers, read after the visible label and value, e.g. "added in France. Open in the Explorer". */
+  srSuffix: string;
 }
 
 /**
@@ -21,12 +21,13 @@ export function RankingChart({ rows, colour, label }: { rows: RankingRow[]; colo
         const w = Math.max(0, Math.min(100, r.value));
         return (
           <li key={r.key} className="ranking__item">
-            <a className="ranking__link" href={r.href} aria-label={r.linkLabel}>
+            <a className="ranking__link" href={r.href}>
               <span className="ranking__rank" aria-hidden="true">
                 {i + 1}
               </span>
               <span className="ranking__label">{r.label}</span>
               <span className="ranking__value">{formatPercent(r.value)}</span>
+              <span className="sr-only"> {r.srSuffix}</span>
               <svg className="ranking__bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <rect x="0" y="0" width="100" height="12" rx="0" className="ranking__track" />
                 <rect x="0" y="0" width={w} height="12" fill={colour} />

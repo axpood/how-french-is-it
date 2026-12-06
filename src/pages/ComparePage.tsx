@@ -3,7 +3,7 @@ import { useData } from '../components/DataContext';
 import { HBarChart } from '../components/HBarChart';
 import { LineLegend, MultiLineChart, type LineSeries } from '../components/MultiLineChart';
 import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
-import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField, TableWrap } from '../components/ui';
 import { csvFileName, domesticRows } from '../lib/csv';
 import { COUNTRY_MARKERS } from '../lib/colours';
 import { formatPercent } from '../lib/format';
@@ -67,7 +67,7 @@ export function ComparePage() {
             For each country: the value of {sectorPhrase(sectorId)} bought there, and the percentage of it added in that same country.
           </p>
         </section>
-        <div className="table-wrap" role="region" aria-label="Table: comparison of the three countries" tabIndex={0}>
+        <TableWrap label="Table: comparison of the three countries">
           <table className="data-table">
             <caption>
               {sector.label}, {year}: share of the value added in the country where it was bought
@@ -96,7 +96,7 @@ export function ComparePage() {
               })}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <DownloadCsv
           fileName={csvFileName('compare', sectorId, year)}
           rows={domesticRows(
@@ -116,7 +116,7 @@ export function ComparePage() {
               <>
                 <MultiLineChart series={series} label={yearsTitle} selectedYear={year} />
                 <LineLegend series={series} />
-                <div className="table-wrap" role="region" aria-label="Table: the three countries by year" tabIndex={0}>
+                <TableWrap label="Table: the three countries by year">
                   <table className="data-table">
                     <caption>{yearsTitle}</caption>
                     <thead>
@@ -144,7 +144,7 @@ export function ComparePage() {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </TableWrap>
                 <DownloadCsv
                   fileName={csvFileName('compare-over-time', sectorId)}
                   rows={domesticRows(

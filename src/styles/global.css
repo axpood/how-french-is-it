@@ -89,6 +89,17 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+a:active {
+  color: var(--text);
+}
+
+/* Links inside sentences: a 44 px tall touch area without changing the line spacing. */
+.site-main p a:not(.button),
+.site-main li > a:not(.button):not(.ranking__link),
+.site-main dd a {
+  padding-block: 12px;
+}
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -249,7 +260,8 @@ a:hover {
   box-shadow: inset 0 -3px 0 var(--primary);
 }
 
-@media (min-width: 960px) {
+/* Ten menu links fit on one line from 1120 px; below that, the Menu button is used. */
+@media (min-width: 1120px) {
   .site-header__inner {
     flex-wrap: nowrap;
   }
@@ -265,6 +277,7 @@ a:hover {
   }
   .nav__link {
     padding: 0 0.65rem;
+    white-space: nowrap;
   }
 }
 
@@ -353,8 +366,8 @@ a:hover {
 
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--muted);
   margin-bottom: 0.5rem;
@@ -1143,18 +1156,49 @@ a:hover {
 
 /* ------------------------------------------------------------------ Tables */
 
+.table-box {
+  margin-bottom: 1.25rem;
+}
+
 .table-wrap {
   overflow-x: auto;
-  margin-bottom: 1.25rem;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  container-type: inline-size;
+}
+
+/* When the table is wider than the box: shadows show which side can still scroll. */
+.table-wrap.is-scrollable {
+  background:
+    linear-gradient(to right, var(--card) 30%, rgba(255, 255, 255, 0)) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 30%, rgba(255, 255, 255, 0)) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(23, 54, 93, 0.22), rgba(23, 54, 93, 0)) left center / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(23, 54, 93, 0.22), rgba(23, 54, 93, 0)) right center / 14px 100% no-repeat scroll,
+    var(--card);
+}
+
+/* The caption stays in view and wraps to the visible width, even when the table scrolls. */
+.table-wrap .data-table caption {
+  position: sticky;
+  left: 0;
+  max-width: 100cqi;
+}
+
+.table-box__hint {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
 }
 
 .result-card .table-wrap,
 .prose .table-wrap {
   box-shadow: none;
+}
+
+.result-card .table-wrap:not(.is-scrollable),
+.prose .table-wrap:not(.is-scrollable) {
+  background: var(--card);
 }
 
 .data-table {
@@ -1190,6 +1234,12 @@ a:hover {
 .data-table .num {
   text-align: right;
   white-space: nowrap;
+}
+
+/* Column headers may wrap so narrow screens can show every column. */
+.data-table thead th.num {
+  white-space: normal;
+  min-width: 5.5rem;
 }
 
 .data-table tfoot th,
@@ -1299,12 +1349,14 @@ a:hover {
   margin-bottom: 0.25rem;
 }
 
+.source-list__url {
+  overflow-wrap: break-word;
+}
+
 .source-list__url a {
   display: inline-block;
   padding: 0.7rem 0;
   min-height: 44px;
-  overflow-wrap: break-word;
-  word-break: normal;
 }
 
 /* ------------------------------------------------------------------ Footer */
@@ -1408,7 +1460,7 @@ a:hover {
 
 .ranking__link {
   display: grid;
-  grid-template-columns: 2rem 1fr auto;
+  grid-template-columns: 1.5rem 1fr auto;
   grid-template-areas:
     'rank label value'
     'rank bar bar';
@@ -1446,6 +1498,8 @@ a:hover {
 
 .ranking__label {
   grid-area: label;
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: #9aa7ba;
@@ -1485,4 +1539,33 @@ a:hover {
   background: #eef2f8;
   font-weight: 700;
   text-align: left;
+}
+
+/* ------------------------------------------------------------------ Home statistic */
+
+.stat-card {
+  max-width: 46rem;
+  border-left: 6px solid var(--accent);
+}
+
+.stat-card__title {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.stat-card__figure {
+  font-size: 1.1875rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card__value {
+  display: block;
+  font-size: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__source {
+  margin-bottom: 0;
 }

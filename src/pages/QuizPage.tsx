@@ -4,7 +4,7 @@ import { GuessSlider } from '../components/GuessSlider';
 import { HBarChart } from '../components/HBarChart';
 import { Swatch, safeId } from '../components/Patterns';
 import { hrefFor } from '../components/router';
-import { DataErrorMessage } from '../components/ui';
+import { DataErrorMessage, TableWrap } from '../components/ui';
 import { formatInteger, formatNumber1, formatPercent } from '../lib/format';
 import {
   bestAndWorst,
@@ -124,7 +124,7 @@ export function QuizPage() {
             </div>
           </dl>
           <p className="reading">{summary}</p>
-          <div className="table-wrap" role="region" aria-label="Table: your answers" tabIndex={0}>
+          <TableWrap label="Table: your answers">
             <table className="data-table">
               <caption>
                 Your answers, {countryName}, {QUIZ_YEAR}
@@ -158,7 +158,7 @@ export function QuizPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
           <p className="small">
             “Above” means your guess was higher than the official figure. Each answer scores max(0, round(100 − 2.5 × gap in
             points)); the final score is the average. <a href={hrefFor('/method')}>How the score works</a>

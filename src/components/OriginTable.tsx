@@ -1,3 +1,4 @@
+import { TableWrap } from './ui';
 import { useId } from 'react';
 import type { Origin } from '../lib/types';
 import type { OriginStyle } from '../lib/colours';
@@ -15,7 +16,7 @@ export function OriginTable({ origins, styles, caption }: { origins: Origin[]; s
   const prefix = safeId(useId());
   const total = origins.reduce((s, o) => s + o.share, 0);
   return (
-    <div className="table-wrap" role="region" aria-label={`Table: ${caption}`} tabIndex={0}>
+    <TableWrap label={`Table: ${caption}`}>
       <table className="data-table">
         <caption>{caption}</caption>
         <thead>
@@ -49,6 +50,6 @@ export function OriginTable({ origins, styles, caption }: { origins: Origin[]; s
           </tr>
         </tfoot>
       </table>
-    </div>
+    </TableWrap>
   );
 }

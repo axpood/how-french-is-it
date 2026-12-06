@@ -112,3 +112,13 @@ export function multiTimeSentence(ds: Dataset, country: string, sectorIds: strin
   const base = `In ${year}, the share of the value bought ${inCountry(name)} that was added ${inCountry(name)} was ${joinList(parts)}.`;
   return ds.projectionYears.includes(year) ? `${base} This year is an extrapolated estimate.` : base;
 }
+
+/** The single statistic shown on the home page: the whole economy, in the given country and year. */
+export function homeStatistic(ds: Dataset, country: string, year: number): { value: string; text: string } {
+  const name = countryName(ds, country);
+  const share = getShare(ds, country, '_T', year);
+  return {
+    value: formatPercent(share),
+    text: `of the value of all goods and services bought ${inCountry(name)} in ${year} was added ${inCountry(name)}.`,
+  };
+}

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useData } from '../components/DataContext';
 import { PageHeader } from '../components/ui';
 import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
@@ -56,6 +57,16 @@ const SOURCES: SourceItem[] = [
   },
 ];
 
+/** Lets long addresses wrap after "/", "?", "&" and "=" instead of in the middle of a word. */
+function breakableUrl(url: string) {
+  return url.split(/(?<=[/?&=])/).map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      <wbr />
+    </Fragment>
+  ));
+}
+
 export function SourcesPage() {
   const { dataset } = useData();
   return (
@@ -74,7 +85,7 @@ export function SourcesPage() {
             <p className="source-list__title">{s.title}</p>
             <p className="source-list__url">
               <a href={s.url} rel="noopener noreferrer">
-                {s.url}
+                {breakableUrl(s.url)}
               </a>
             </p>
             <p className="small muted">

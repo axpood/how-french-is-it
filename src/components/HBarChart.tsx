@@ -24,9 +24,10 @@ export function HBarChart({ rows, label, labelWidth = 140 }: { rows: HBarRow[]; 
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const narrow = width < 420;
   const lw = narrow ? 0 : labelWidth;
-  const valueSpace = 68;
+  // Narrow screens: label and value on one line above a full-width bar (baseline defect B3).
+  const valueSpace = narrow ? 0 : 68;
   const trackW = Math.max(80, width - lw - valueSpace);
-  const rowBlock = narrow ? ROW_H + 22 : ROW_H;
+  const rowBlock = narrow ? ROW_H + 28 : ROW_H;
   const height = rows.length * rowBlock + (rows.length - 1) * GAP + 26;
   const summary = `${label}: ${rows.map((r) => `${r.label} ${formatPercent(r.value)}`).join(', ')}.`;
 
@@ -47,13 +48,13 @@ export function HBarChart({ rows, label, labelWidth = 140 }: { rows: HBarRow[]; 
         })}
         {rows.map((r, i) => {
           const top = i * (rowBlock + GAP);
-          const barY = narrow ? top + 22 : top;
+          const barY = narrow ? top + 28 : top;
           const w = (Math.max(0, Math.min(100, r.value)) / 100) * trackW;
           return (
             <g key={r.key}>
               <text
                 x={narrow ? 0 : lw - 10}
-                y={narrow ? top + 9 : top + ROW_H / 2}
+                y={narrow ? top + 11 : top + ROW_H / 2}
                 textAnchor={narrow ? 'start' : 'end'}
                 dominantBaseline="central"
                 className="bar-label"
@@ -71,9 +72,15 @@ export function HBarChart({ rows, label, labelWidth = 140 }: { rows: HBarRow[]; 
                 stroke={r.outline ?? 'none'}
                 strokeWidth={r.outline ? 2 : 0}
               />
-              <text x={lw + w + 8} y={barY + ROW_H / 2} dominantBaseline="central" className="bar-value">
-                {formatPercent(r.value)}
-              </text>
+              {narrow ? (
+                <text x={width} y={top + 11} textAnchor="end" dominantBaseline="central" className="bar-value">
+                  {formatPercent(r.value)}
+                </text>
+              ) : (
+                <text x={lw + w + 8} y={barY + ROW_H / 2} dominantBaseline="central" className="bar-value">
+                  {formatPercent(r.value)}
+                </text>
+              )}
             </g>
           );
         })}

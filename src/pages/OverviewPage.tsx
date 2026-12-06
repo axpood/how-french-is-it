@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useData } from '../components/DataContext';
 import { RankingChart, type RankingRow } from '../components/RankingChart';
 import { explorerHref, hrefFor } from '../components/router';
-import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField, TableWrap } from '../components/ui';
 import { csvFileName, domesticRows } from '../lib/csv';
 import { CONSUMERS, yearOptions } from '../components/options';
 import { formatPercent } from '../lib/format';
@@ -26,7 +26,7 @@ export function OverviewPage() {
         label: r.label,
         value: r.share,
         href: explorerHref(country, r.sectorId, year),
-        linkLabel: `${r.label}: ${formatPercent(r.share)} added ${place}. Open in the Explorer`,
+        srSuffix: `added ${place}. Open in the Explorer`,
       }));
     const colour = styles[country].fill;
     const extrapolated = api.isProjectionYear(year);
@@ -58,7 +58,7 @@ export function OverviewPage() {
             background shows 100%. Select a bar to open it in the Explorer.
           </p>
         </section>
-        <div className="table-wrap" role="region" aria-label="Table: share added in the country, by sector" tabIndex={0}>
+        <TableWrap label="Table: share added in the country, by sector">
           <table className="data-table">
             <caption>
               {name}, {year}: share of the value added {place}, by sector
@@ -96,7 +96,7 @@ export function OverviewPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <DownloadCsv
           fileName={csvFileName('overview', country, year)}
           rows={domesticRows(

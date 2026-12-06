@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { useData } from '../components/DataContext';
 import { LineLegend, MultiLineChart, type LineSeries } from '../components/MultiLineChart';
 import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
-import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField, TableWrap } from '../components/ui';
 import { csvFileName, domesticRows } from '../lib/csv';
 import { CONSUMERS } from '../components/options';
 import { SECTOR_SERIES_STYLES } from '../lib/colours';
@@ -123,7 +123,7 @@ export function TimePage() {
             </p>
           </Notice>
         )}
-        <div className="table-wrap" role="region" aria-label="Table: share added in the country, by year" tabIndex={0}>
+        <TableWrap label="Table: share added in the country, by year">
           <table className="data-table">
             <caption>
               {name}: share of the value added {place}, by year
@@ -153,7 +153,7 @@ export function TimePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <DownloadCsv
           fileName={csvFileName('over-time', country, ...chosen)}
           rows={domesticRows(

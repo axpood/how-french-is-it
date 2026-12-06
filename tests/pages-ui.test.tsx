@@ -67,6 +67,20 @@ describe('Compare', () => {
   });
 });
 
+describe('Home', () => {
+  it('has a short lead, the two actions and one statistic computed from the data', () => {
+    renderAt('/');
+    const lead = document.querySelector('.hero__lead')!.textContent!;
+    expect(lead.trim().split(/\s+/).length).toBeLessThanOrEqual(12);
+    expect(screen.getByRole('link', { name: 'Start the quiz' })).toHaveAttribute('href', '#/quiz');
+    expect(screen.getByRole('link', { name: 'See the data' })).toBeInTheDocument();
+    const share = formatPercent(api.getShare('FRA', '_T', 2022));
+    expect(screen.getByText(share)).toBeInTheDocument();
+    expect(screen.getByText(/of the value of all goods and services bought in France in 2022 was added in France\./)).toBeInTheDocument();
+    expect(screen.getByText(/Source: OECD, Trade in Value Added \(TiVA\) database, TiVA 2026 edition/)).toBeInTheDocument();
+  });
+});
+
 describe('Method and other pages', () => {
   it('Method shows the formulas and the INSEE cross-check from the data files', () => {
     renderAt('/method');
@@ -120,10 +134,28 @@ describe('Navigation', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{Escape}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+  });
+
+  it('updates the document title on every route, including the not-found page', () => {
+    const expected: Record<string, string> = {
+      '/quiz': 'Quiz · How French Is It?',
+      '/overview': 'Overview · How French Is It?',
+      '/findings': 'Findings · How French Is It?',
+      '/time': 'Over time · How French Is It?',
+      '/nowhere': 'Page not found · How French Is It?',
+    };
+    for (const [path, title] of Object.entries(expected)) {
+      const { unmount } = renderAt(path);
+      expect(document.title, path).toBe(title);
+      unmount();
+    }
   });
 
   it('every page has exactly one h1 and a logical heading order', () => {
-    for (const path of ['/', '/quiz', '/explorer', '/time', '/compare', '/method', '/limitations', '/sources']) {
+    for (const path of ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources']) {
       const { unmount } = renderAt(path);
       expect(screen.getAllByRole('heading', { level: 1 }), path).toHaveLength(1);
       const levels = screen.getAllByRole('heading').map((h) => Number(h.tagName.slice(1)));
@@ -134,7 +166,7 @@ describe('Navigation', () => {
 });
 
 describe('Accessibility (axe-core in jsdom; colour contrast is checked in the real browser)', () => {
-  it.each(['/', '/quiz', '/explorer', '/time', '/compare', '/method', '/limitations', '/sources'])('%s has no serious or critical violation', async (path) => {
+  it.each(['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources'])('%s has no serious or critical violation', async (path) => {
     renderAt(path);
     const violations = await axeViolations();
     const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');

@@ -1,6 +1,6 @@
 {
   "lighthouseVersion": "13.7.0",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "results": [
     {
       "preset": "mobile",
@@ -22,7 +22,25 @@
     },
     {
       "preset": "mobile",
+      "route": "/findings",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
       "route": "/explorer",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/overview",
       "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
@@ -94,7 +112,25 @@
     },
     {
       "preset": "desktop",
+      "route": "/findings",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
       "route": "/explorer",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/overview",
       "performance": 100,
       "accessibility": 100,
       "best-practices": 100,

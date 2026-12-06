@@ -1,9 +1,13 @@
 import { useData } from '../components/DataContext';
 import { hrefFor } from '../components/router';
-import { QUIZ_SECTORS, QUIZ_YEAR } from '../lib/quiz';
+import { QUIZ_COUNTRY } from '../lib/quiz';
+import { latestPublishedYear } from '../lib/findings';
+import { homeStatistic } from '../lib/text';
 
 export function HomePage() {
   const { dataset } = useData();
+  const year = latestPublishedYear(dataset);
+  const stat = homeStatistic(dataset, QUIZ_COUNTRY, year);
   return (
     <div className="home">
       <section className="hero" aria-labelledby="page-title">
@@ -11,20 +15,26 @@ export function HomePage() {
         <h1 id="page-title" tabIndex={-1}>
           How French Is It?
         </h1>
-        <p className="hero__lead">
-          A “made in France” label does not tell you where the value of what you buy is created. Guess first, then see the
-          official figure.
-        </p>
+        <p className="hero__lead">How much of the value of what France buys is French?</p>
         <div className="hero__actions">
           <a className="button button--primary" href={hrefFor('/quiz')}>
             Start the quiz
           </a>
-          <a className="button button--secondary" href={hrefFor('/explorer')}>
-            Explore the data
+          <a className="button button--secondary" href={hrefFor('/overview')}>
+            See the data
           </a>
         </div>
-        <p className="hero__meta">
-          {QUIZ_SECTORS.length} sectors · year {QUIZ_YEAR} · source: {dataset.meta.source}, {dataset.meta.edition.split(' (')[0]}
+      </section>
+
+      <section className="card stat-card" aria-labelledby="stat-title">
+        <h2 id="stat-title" className="stat-card__title">
+          One figure to start
+        </h2>
+        <p className="stat-card__figure">
+          <span className="stat-card__value">{stat.value}</span> <span className="stat-card__text">{stat.text}</span>
+        </p>
+        <p className="muted stat-card__source">
+          Source: {dataset.meta.source}, {dataset.meta.edition.split(' (')[0]}. The rest was added in other countries.
         </p>
       </section>
 
@@ -36,7 +46,7 @@ export function HomePage() {
               1
             </span>
             <h3>Guess</h3>
-            <p>For each sector, move the slider to the share of value you think is added in France.</p>
+            <p>For each sector, choose on a bar the share of value you think is added in France.</p>
           </li>
           <li className="card step">
             <span className="step__num" aria-hidden="true">
@@ -50,7 +60,7 @@ export function HomePage() {
               3
             </span>
             <h3>Explore</h3>
-            <p>Look at other years, sectors, and at the Netherlands and Germany for comparison.</p>
+            <p>See every sector, other years, and the Netherlands and Germany for comparison.</p>
           </li>
         </ol>
       </section>

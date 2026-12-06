@@ -14,7 +14,7 @@ import * as chromeLauncher from 'chrome-launcher';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4174;
 const BASE = `http://localhost:${PORT}/how-french-is-it/`;
-const ROUTES = ['/', '/quiz', '/explorer', '/time', '/compare', '/method', '/limitations', '/sources'];
+const ROUTES = ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources'];
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 
 function startServer() {
@@ -59,6 +59,6 @@ try {
     server.kill();
   }
 }
-writeFileSync(resolve(ROOT, 'docs/lighthouse-report.json'), `${JSON.stringify({ lighthouseVersion: '13.7.0', date: '2026-12-05', results }, null, 2)}\n`);
+writeFileSync(resolve(ROOT, 'docs/lighthouse-report.json'), `${JSON.stringify({ lighthouseVersion: '13.7.0', date: new Date().toISOString().slice(0, 10), results }, null, 2)}\n`);
 const min = (k) => Math.min(...results.map((r) => r[k]));
 console.log(`\nMinimum over all pages: accessibility ${min('accessibility')}, best practices ${min('best-practices')}, SEO ${min('seo')}, performance ${min('performance')}`);

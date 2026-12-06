@@ -39,15 +39,17 @@ export function Marker({ shape, x, y, size, colour, hollow }: { shape: MarkerSha
 
 /** Year ticks that never overlap: keeps a year only if it is far enough from the previous one, and always keeps the last year. */
 function pickTicks(years: number[], xs: (y: number) => number, minGap: number): number[] {
-  const out: number[] = [];
-  for (const y of years) {
-    if (out.length === 0 || xs(y) - xs(out[out.length - 1]) >= minGap) out.push(y);
-  }
+  // The first label is left-aligned and the last right-aligned, so their neighbours need more room.
+  const edgeGap = minGap + 22;
+  const first = years[0];
   const last = years[years.length - 1];
-  if (out[out.length - 1] !== last) {
-    while (out.length > 1 && xs(last) - xs(out[out.length - 1]) < minGap) out.pop();
-    out.push(last);
+  const out: number[] = [first];
+  for (const y of years.slice(1, -1)) {
+    const prev = out[out.length - 1];
+    const need = prev === first ? edgeGap : minGap;
+    if (xs(y) - xs(prev) >= need && xs(last) - xs(y) >= edgeGap) out.push(y);
   }
+  if (last !== first) out.push(last);
   return out;
 }
 

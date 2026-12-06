@@ -142,6 +142,19 @@ describe('estimateSummary, summarySentence and resultText', () => {
     expect(summarySentence({ over: 2, under: 5, exact: 1, total: 8 }, 'France')).toBe(
       'You overestimated the share added in France in 2 of 8 sectors, underestimated it in 5 and matched it exactly in 1.',
     );
+    expect(summarySentence({ over: 7, under: 0, exact: 1, total: 8 }, 'France')).toBe(
+      'You overestimated the share added in France in 7 of 8 sectors and matched it exactly in 1.',
+    );
+    expect(summarySentence({ over: 8, under: 0, exact: 0, total: 8 }, 'France')).toBe('You overestimated the share added in France in all 8 sectors.');
+    expect(summarySentence({ over: 0, under: 8, exact: 0, total: 8 }, 'France')).toBe(
+      'You overestimated the share added in France in none of the 8 sectors: you underestimated it in all of them.',
+    );
+    expect(summarySentence({ over: 0, under: 6, exact: 2, total: 8 }, 'France')).toBe(
+      'You overestimated the share added in France in none of the 8 sectors: you underestimated it in 6 and matched it exactly in 2.',
+    );
+    expect(summarySentence({ over: 0, under: 0, exact: 8, total: 8 }, 'France')).toBe(
+      'You overestimated the share added in France in none of the 8 sectors: you matched it exactly in 8.',
+    );
   });
 
   it('builds the copied text without any personal data', () => {

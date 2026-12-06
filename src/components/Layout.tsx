@@ -2,15 +2,32 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ROUTES, hrefFor } from './router';
 import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
 
+export const HOME_TITLE = 'How French Is It? – Where the value of what France buys is made';
+
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Escape closes the mobile menu and returns focus to the Menu button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   const firstRender = useRef(true);
 
   // On every route change after the first: close the menu, scroll up and move focus to the page title.
   useEffect(() => {
     const route = ROUTES.find((r) => r.path === path);
-    document.title = route && route.path !== '/' ? `${route.title} · How French Is It?` : 'How French Is It? – Where the value of what France buys is made';
+    if (!route) document.title = 'Page not found · How French Is It?';
+    else document.title = route.path === '/' ? HOME_TITLE : `${route.title} · How French Is It?`;
     setMenuOpen(false);
     if (firstRender.current) {
       firstRender.current = false;
@@ -40,6 +57,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
           </a>
           <nav aria-label="Main" className="nav">
             <button
+              ref={toggleRef}
               type="button"
               className="nav__toggle"
               aria-expanded={menuOpen}

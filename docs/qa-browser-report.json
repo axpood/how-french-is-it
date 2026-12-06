@@ -1,18 +1,487 @@
 {
   "axe": [],
-  "overflow": [],
+  "layout": [
+    {
+      "width": 320,
+      "route": "/",
+      "title": "How French Is It? – Where the value of what France buys is made",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/quiz",
+      "title": "Quiz · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/findings",
+      "title": "Findings · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/explorer",
+      "title": "Explorer · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/overview",
+      "title": "Overview · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/time",
+      "title": "Over time · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/compare",
+      "title": "Compare · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/method",
+      "title": "Method · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/limitations",
+      "title": "Limitations · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/sources",
+      "title": "Sources · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 320,
+      "route": "/not-a-page",
+      "title": "Page not found · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "title": "How French Is It? – Where the value of what France buys is made",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/quiz",
+      "title": "Quiz · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/findings",
+      "title": "Findings · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/explorer",
+      "title": "Explorer · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/overview",
+      "title": "Overview · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/time",
+      "title": "Over time · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/compare",
+      "title": "Compare · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/method",
+      "title": "Method · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/limitations",
+      "title": "Limitations · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/sources",
+      "title": "Sources · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 768,
+      "route": "/not-a-page",
+      "title": "Page not found · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "title": "How French Is It? – Where the value of what France buys is made",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/quiz",
+      "title": "Quiz · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/findings",
+      "title": "Findings · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/explorer",
+      "title": "Explorer · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/overview",
+      "title": "Overview · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/time",
+      "title": "Over time · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/compare",
+      "title": "Compare · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/method",
+      "title": "Method · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/limitations",
+      "title": "Limitations · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/sources",
+      "title": "Sources · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    },
+    {
+      "width": 1280,
+      "route": "/not-a-page",
+      "title": "Page not found · How French Is It?",
+      "h1": 1,
+      "headingSkips": 0,
+      "overflowX": 0,
+      "smallText": [],
+      "smallTargets": [],
+      "cutCaptions": [],
+      "scrollableWithoutHint": [],
+      "focusRing": [],
+      "undefinedOrNaN": false
+    }
+  ],
   "console": [],
   "network": [],
   "keyboard": [
     {
       "width": 320,
-      "check": "slider moves by 1 per arrow key (50 − 25 = 25)",
+      "check": "slider starts with no value and Reveal is disabled",
       "ok": true,
-      "value": "25"
+      "value": "No value chosen yet / aria-disabled=true"
     },
     {
       "width": 320,
-      "check": "Tab from slider reaches the Reveal button",
+      "check": "End then 25 × ArrowLeft gives 75%",
+      "ok": true,
+      "value": "75%"
+    },
+    {
+      "width": 320,
+      "check": "Tab from the slider reaches Reveal",
       "ok": true,
       "value": "Reveal"
     },
@@ -24,9 +493,27 @@
     },
     {
       "width": 320,
-      "check": "quiz completed with the keyboard; focus on the score",
+      "check": "next Tab reaches \"Next question\"",
       "ok": true,
-      "value": "score-title"
+      "value": "Next question"
+    },
+    {
+      "width": 320,
+      "check": "quiz completed with the keyboard; focus on the score; 8-row recap",
+      "ok": true,
+      "value": "score-title, 8 rows"
+    },
+    {
+      "width": 320,
+      "check": "Play again resets the slider and moves focus to question 1",
+      "ok": true,
+      "value": "{\"id\":\"question-title\",\"value\":\"No value chosen yet\"}"
+    },
+    {
+      "width": 320,
+      "check": "Menu opens with Enter, Escape closes it and focus returns to Menu",
+      "ok": true,
+      "value": "true -> false, focus Menu"
     },
     {
       "width": 320,
@@ -36,13 +523,19 @@
     },
     {
       "width": 768,
-      "check": "slider moves by 1 per arrow key (50 − 25 = 25)",
+      "check": "slider starts with no value and Reveal is disabled",
       "ok": true,
-      "value": "25"
+      "value": "No value chosen yet / aria-disabled=true"
     },
     {
       "width": 768,
-      "check": "Tab from slider reaches the Reveal button",
+      "check": "End then 25 × ArrowLeft gives 75%",
+      "ok": true,
+      "value": "75%"
+    },
+    {
+      "width": 768,
+      "check": "Tab from the slider reaches Reveal",
       "ok": true,
       "value": "Reveal"
     },
@@ -54,9 +547,27 @@
     },
     {
       "width": 768,
-      "check": "quiz completed with the keyboard; focus on the score",
+      "check": "next Tab reaches \"Next question\"",
       "ok": true,
-      "value": "score-title"
+      "value": "Next question"
+    },
+    {
+      "width": 768,
+      "check": "quiz completed with the keyboard; focus on the score; 8-row recap",
+      "ok": true,
+      "value": "score-title, 8 rows"
+    },
+    {
+      "width": 768,
+      "check": "Play again resets the slider and moves focus to question 1",
+      "ok": true,
+      "value": "{\"id\":\"question-title\",\"value\":\"No value chosen yet\"}"
+    },
+    {
+      "width": 768,
+      "check": "Menu opens with Enter, Escape closes it and focus returns to Menu",
+      "ok": true,
+      "value": "true -> false, focus Menu"
     },
     {
       "width": 768,
@@ -66,13 +577,19 @@
     },
     {
       "width": 1280,
-      "check": "slider moves by 1 per arrow key (50 − 25 = 25)",
+      "check": "slider starts with no value and Reveal is disabled",
       "ok": true,
-      "value": "25"
+      "value": "No value chosen yet / aria-disabled=true"
     },
     {
       "width": 1280,
-      "check": "Tab from slider reaches the Reveal button",
+      "check": "End then 25 × ArrowLeft gives 75%",
+      "ok": true,
+      "value": "75%"
+    },
+    {
+      "width": 1280,
+      "check": "Tab from the slider reaches Reveal",
       "ok": true,
       "value": "Reveal"
     },
@@ -84,9 +601,21 @@
     },
     {
       "width": 1280,
-      "check": "quiz completed with the keyboard; focus on the score",
+      "check": "next Tab reaches \"Next question\"",
       "ok": true,
-      "value": "score-title"
+      "value": "Next question"
+    },
+    {
+      "width": 1280,
+      "check": "quiz completed with the keyboard; focus on the score; 8-row recap",
+      "ok": true,
+      "value": "score-title, 8 rows"
+    },
+    {
+      "width": 1280,
+      "check": "Play again resets the slider and moves focus to question 1",
+      "ok": true,
+      "value": "{\"id\":\"question-title\",\"value\":\"No value chosen yet\"}"
     },
     {
       "width": 1280,
@@ -95,11 +624,56 @@
       "value": "Skip to content -> main"
     }
   ],
+  "states": [
+    {
+      "check": "primary button: rest, hover and active colours differ",
+      "ok": true,
+      "value": "rgb(15, 118, 110) / rgb(11, 95, 89) / rgb(9, 76, 71)"
+    },
+    {
+      "check": "keyboard focus on the primary button shows a 3 px ring",
+      "ok": true,
+      "value": "Start the quiz 3px solid"
+    },
+    {
+      "check": "disabled Reveal: aria-disabled, grey, not-allowed cursor, ≥ 44 px",
+      "ok": true,
+      "value": "{\"aria\":\"true\",\"bg\":\"rgb(227, 231, 238)\",\"cursor\":\"not-allowed\",\"h\":48}"
+    },
+    {
+      "check": "transition speed token between 150 and 300 ms",
+      "ok": true,
+      "value": ".2s = 200 ms"
+    },
+    {
+      "check": "prefers-reduced-motion turns transitions off",
+      "ok": true,
+      "value": "0s"
+    }
+  ],
   "checks": [
+    {
+      "width": 320,
+      "check": "a click at 40% of the bar chooses about 40%",
+      "ok": true,
+      "value": "40%"
+    },
     {
       "width": 320,
       "check": "Explorer shows the extrapolation notice for 2024",
       "ok": true
+    },
+    {
+      "width": 320,
+      "check": "a bar on Overview opens the Explorer with the same settings",
+      "ok": true,
+      "value": "/explorer?country=FRA&sector=Q&year=2022"
+    },
+    {
+      "width": 768,
+      "check": "a click at 40% of the bar chooses about 40%",
+      "ok": true,
+      "value": "40%"
     },
     {
       "width": 768,
@@ -107,9 +681,27 @@
       "ok": true
     },
     {
+      "width": 768,
+      "check": "a bar on Overview opens the Explorer with the same settings",
+      "ok": true,
+      "value": "/explorer?country=FRA&sector=Q&year=2022"
+    },
+    {
+      "width": 1280,
+      "check": "a click at 40% of the bar chooses about 40%",
+      "ok": true,
+      "value": "40%"
+    },
+    {
       "width": 1280,
       "check": "Explorer shows the extrapolation notice for 2024",
       "ok": true
+    },
+    {
+      "width": 1280,
+      "check": "a bar on Overview opens the Explorer with the same settings",
+      "ok": true,
+      "value": "/explorer?country=FRA&sector=Q&year=2022"
     }
   ]
 }
