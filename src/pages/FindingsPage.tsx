@@ -1,7 +1,7 @@
 import { useData } from '../components/DataContext';
 import { MiniBars, MiniLine } from '../components/MiniCharts';
 import { explorerHref, hrefFor } from '../components/router';
-import { DataErrorMessage, PageHeader } from '../components/ui';
+import { DataErrorMessage, PageHeader, RoundingNote } from '../components/ui';
 import { computeFindings, findingText, FINDINGS_COUNTRY, FINDINGS_PARTNER, type Finding } from '../lib/findings';
 import { formatPercent } from '../lib/format';
 import { isAggregate } from '../lib/overview';
@@ -63,6 +63,7 @@ export function FindingsPage() {
                 <p className="finding__figure">
                   <span className="finding__number">{text.figure}</span> <span className="finding__detail">{detail}</span>
                 </p>
+                {f.kind !== 'highest' && <RoundingNote />}
                 <p>{text.sentence}</p>
                 {chart}
                 <p className="finding__rule muted">{ruleText(f.kind, detailedCount, api.countryName(FINDINGS_COUNTRY), api.countryName(FINDINGS_PARTNER))}</p>

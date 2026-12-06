@@ -4,7 +4,7 @@ import { GuessSlider } from '../components/GuessSlider';
 import { HBarChart } from '../components/HBarChart';
 import { Swatch, safeId } from '../components/Patterns';
 import { hrefFor } from '../components/router';
-import { DataErrorMessage, TableWrap } from '../components/ui';
+import { DataErrorMessage, RoundingNote, TableWrap } from '../components/ui';
 import { formatInteger, formatNumber1, formatPercent } from '../lib/format';
 import {
   bestAndWorst,
@@ -159,6 +159,7 @@ export function QuizPage() {
               </tbody>
             </table>
           </TableWrap>
+          <RoundingNote />
           <p className="small">
             “Above” means your guess was higher than the official figure. Each answer scores max(0, round(100 − 2.5 × gap in
             points)); the final score is the average. <a href={hrefFor('/method')}>How the score works</a>
@@ -314,6 +315,7 @@ export function QuizPage() {
           <p className={`feedback ${feedback.close ? 'feedback--close' : 'feedback--off'}`}>
             <strong>{feedback.headline}.</strong> {feedback.detail} You score {current.points} points out of 100.
           </p>
+          <RoundingNote />
           <div className="actions actions--next">
             <button type="button" className="button button--primary" onClick={next}>
               {index + 1 >= total ? 'See my score' : 'Next question'}

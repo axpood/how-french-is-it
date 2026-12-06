@@ -160,3 +160,11 @@ export function TableWrap({ label, children }: { label: string; children: ReactN
     </div>
   );
 }
+
+/** Shown wherever a difference is displayed next to two rounded figures. */
+export const ROUNDING_NOTE =
+  'Differences are computed from unrounded values, so they can differ by 0.1 from the difference of the rounded figures.';
+
+export function RoundingNote() {
+  return <p className="rounding-note">{ROUNDING_NOTE}</p>;
+}
