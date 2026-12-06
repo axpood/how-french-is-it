@@ -8,6 +8,8 @@ This guide assumes you have never published a website. It takes about 20 minutes
 
 In the commands below, replace `YOUR-USERNAME` with your GitHub username.
 
+> **Current state of this project:** the repository is https://github.com/axpood/how-french-is-it and the site is live at https://axpood.github.io/how-french-is-it/. Steps 1 to 5 are already done. To publish a change, go to **Updating the live site** below. Steps 1 to 5 stay here in case you need to publish the project again from scratch (for example under another account).
+
 ---
 
 ## Step 1 — Test the site on your computer (optional but recommended)
@@ -59,11 +61,31 @@ The first time, Git will ask you to sign in to GitHub (a browser window opens). 
 3. Your site is at: **https://YOUR-USERNAME.github.io/how-french-is-it/**
 4. Check, on a computer and on a phone, that:
    - the home page opens, and "Start the quiz" works;
-   - the Explorer, Time and Compare pages show charts and tables;
+   - the Findings, Explorer, Overview, Over time and Compare pages show charts and tables;
+   - the quiz goes to the end and shows a score;
    - the address `https://YOUR-USERNAME.github.io/how-french-is-it/sitemap.xml` shows your own address (not `YOUR-GITHUB-USERNAME`);
    - an address that does not exist (e.g. `…/how-french-is-it/test`) sends you back to the home page.
 
 Each time you push to `main`, the site is rebuilt and republished automatically.
+
+## Updating the live site (branch, pull request, merge)
+
+The live site is rebuilt from the `main` branch only. Work on another branch, check it, then merge:
+
+1. Create a branch and push it:
+   ```bash
+   git checkout -b my-change
+   # … edit files …
+   npm test && npm run build      # both must pass
+   git add -A
+   git commit -m "Describe the change"
+   git push -u origin my-change
+   ```
+   Pushing a branch other than `main` does **not** change the live site.
+2. On GitHub, a yellow banner offers **Compare & pull request**. Click it, describe what changed, and click **Create pull request**.
+3. Read the list of changed files. When you are ready, click **Merge pull request**, then **Confirm merge**.
+4. Open the **Actions** tab: a new run starts on `main`. When it shows a green tick (1 to 3 minutes), the live site is updated. If it shows a red cross, the old version stays online; click the run to see which step failed.
+5. Open the live site and press `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) to skip the browser cache.
 
 ## Step 6 — Being found on Google (Google Search Console)
 
@@ -85,7 +107,7 @@ To help Google find the site:
 7. Optionally, open **URL inspection**, paste the address of your site and click **Request indexing**.
 8. Come back a few days later: the **Pages** report shows whether Google has indexed the site.
 
-Because the site uses addresses like `#/quiz`, Google indexes it as **one page** (the home page). This is expected for a small single-page site.
+Because the site uses addresses like `#/quiz`, Google treats everything after `#` as part of the same page. Only the home page is sure to be crawled; the Quiz, Findings, Explorer and other views are **not** guaranteed to appear as separate results. This is a known limit of hash routing, and this project does not try to work around it. Nothing here can promise a good position in Google results.
 
 ## Troubleshooting
 

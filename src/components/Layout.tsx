@@ -28,6 +28,9 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
     const route = ROUTES.find((r) => r.path === path);
     if (!route) document.title = 'Page not found · How French Is It?';
     else document.title = route.path === '/' ? HOME_TITLE : `${route.title} · How French Is It?`;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const home = ROUTES[0].description;
+    if (meta) meta.content = route ? route.description : home;
     setMenuOpen(false);
     if (firstRender.current) {
       firstRender.current = false;

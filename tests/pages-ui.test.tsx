@@ -194,3 +194,21 @@ describe('Accessibility (axe-core in jsdom; colour contrast is checked in the re
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
   });
 });
+
+describe('Meta description per route', () => {
+  it('sets a different description for each page, with no figure in it', () => {
+    const meta = document.createElement('meta');
+    meta.name = 'description';
+    document.head.appendChild(meta);
+    const seen = new Set<string>();
+    for (const path of ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources']) {
+      const { unmount } = renderAt(path);
+      expect(meta.content.length, path).toBeGreaterThan(40);
+      expect(meta.content, path).not.toMatch(/\d+(\.\d+)?%/);
+      seen.add(meta.content);
+      unmount();
+    }
+    expect(seen.size).toBe(10);
+    meta.remove();
+  });
+});

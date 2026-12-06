@@ -18,7 +18,7 @@ function seoFiles(): Plugin {
       return html.replaceAll('%SITE_URL%', SITE_URL);
     },
     generateBundle() {
-      const today = '2026-12-05';
+      const today = new Date().toISOString().slice(0, 10);
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
