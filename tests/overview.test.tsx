@@ -6,7 +6,7 @@ import { defaultDataset } from '../src/components/DataContext';
 import { createDataApi } from '../src/lib/data';
 import { formatPercent } from '../src/lib/format';
 import { AGGREGATE_SECTORS, overviewSentence, rankSectors } from '../src/lib/overview';
-import { hashParams } from '../src/components/router';
+import { queryParams } from '../src/components/router';
 
 const api = createDataApi(defaultDataset);
 const label = (id: string) => api.getSector(id).label;
@@ -92,8 +92,8 @@ describe('Overview page', () => {
     renderAt('/overview');
     await user.selectOptions(screen.getByLabelText('Country where it was bought'), 'NLD');
     const first = within(screen.getByRole('list', { name: /detailed sectors/ })).getAllByRole('link')[0];
-    const params = hashParams(first.getAttribute('href')!);
-    expect(first.getAttribute('href')!.startsWith('#/explorer?')).toBe(true);
+    const params = queryParams(first.getAttribute('href')!);
+    expect(first.getAttribute('href')!.startsWith('/how-french-is-it/explorer/?')).toBe(true);
     expect(params.get('country')).toBe('NLD');
     expect(params.get('year')).toBe('2022');
     expect(params.get('sector')).toBe(rankSectors(defaultDataset, 'NLD', 2022).detailed[0].sectorId);

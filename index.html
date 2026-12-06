@@ -3,41 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How French Is It? – Where the value of what France buys is made</title>
-    <meta
-      name="description"
-      content="Guess, then check: what share of the value of goods and services bought in France is added in France, and where the rest comes from. Built on OECD Trade in Value Added (TiVA) data."
-    />
+    <script>
+      // Old addresses used hash routes (…/how-french-is-it/#/quiz?…). Send them to the real page
+      // (…/how-french-is-it/quiz/?…), keeping the settings. The new address has no "#/", so this never loops.
+      // It also runs when only the fragment changes (an old link opened while the home page is open).
+      (function () {
+        function go() {
+          var h = window.location.hash;
+          if (h.indexOf('#/') !== 0) return;
+          var rest = h.slice(2);
+          var q = '';
+          var i = rest.indexOf('?');
+          if (i !== -1) {
+            q = rest.slice(i);
+            rest = rest.slice(0, i);
+          }
+          rest = rest.replace(/^\/+|\/+$/g, '');
+          if (!/^[a-z-]*$/.test(rest)) rest = '';
+          window.location.replace('%BASE_PATH%' + (rest ? rest + '/' : '') + q);
+        }
+        go();
+        window.addEventListener('hashchange', go);
+      })();
+    </script>
+    <!--page-head-->
     <meta name="theme-color" content="#17365D" />
-    <link rel="canonical" href="%SITE_URL%" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="How French Is It?" />
-    <meta
-      property="og:description"
-      content="What share of the value of what is bought in France is produced in France? Guess first, then see the OECD figures."
-    />
-    <meta property="og:url" content="%SITE_URL%" />
-    <meta property="og:image" content="%SITE_URL%og-image.png" />
-    <meta property="og:image:alt" content="How French Is It? – a quiz on where value is added" />
-    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="How French Is It?" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="%SITE_URL%og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="How French Is It? – a quiz on where value is added" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="How French Is It?" />
-    <meta
-      name="twitter:description"
-      content="What share of the value of what is bought in France is produced in France? Guess first, then see the OECD figures."
-    />
     <meta name="twitter:image" content="%SITE_URL%og-image.png" />
     <meta name="twitter:image:alt" content="How French Is It? – a quiz on where value is added" />
+    <!--google-site-verification-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--page-html--></div>
     <noscript>
       <p style="padding: 1rem; font-family: system-ui, sans-serif">
-        This site needs JavaScript to run the quiz and the charts. The data sources are listed in the project README.
+        The quiz and the interactive charts need JavaScript. The text and tables of this page are readable without it.
       </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

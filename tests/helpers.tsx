@@ -1,11 +1,12 @@
 import { render } from '@testing-library/react';
 import axe from 'axe-core';
 import { App } from '../src/App';
+import { hrefFor } from '../src/components/router';
 import { DataProvider, defaultDataset } from '../src/components/DataContext';
 import type { Dataset } from '../src/lib/types';
 
 export function renderAt(path: string, dataset: Dataset = defaultDataset) {
-  window.location.hash = `#${path}`;
+  window.history.replaceState(null, '', hrefFor(path));
   return render(
     <DataProvider dataset={dataset}>
       <App />

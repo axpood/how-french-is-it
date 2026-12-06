@@ -10,41 +10,41 @@ import react from '@vitejs/plugin-react';
 const BASE = '/how-french-is-it/';
 const SITE_URL = (process.env.SITE_URL ?? 'https://axpood.github.io/how-french-is-it/').replace(/\/?$/, '/');
 
-/** Writes sitemap.xml and robots.txt, and fills absolute URLs in index.html. */
-function seoFiles(): Plugin {
-  return {
-    name: 'how-french-is-it:seo-files',
-    transformIndexHtml(html) {
-      return html.replaceAll('%SITE_URL%', SITE_URL);
-    },
-    generateBundle() {
-      const today = new Date().toISOString().slice(0, 10);
-      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}</loc>
-    <lastmod>${today}</lastmod>
-  </url>
-</urlset>
-`;
-      const robots = `User-agent: *
-Allow: /
+/**
+ * Optional Google Search Console verification by meta tag: set GOOGLE_SITE_VERIFICATION to the code
+ * Search Console gives you (only the content="…" value). Unset = no tag. See docs/SEO_GUIDE.md.
+ */
+const GOOGLE_SITE_VERIFICATION = (process.env.GOOGLE_SITE_VERIFICATION ?? '').trim();
 
-Sitemap: ${SITE_URL}sitemap.xml
-`;
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
+/** Fills absolute URLs, the base path and the optional verification tag in index.html. */
+function htmlPlaceholders(): Plugin {
+  return {
+    name: 'how-french-is-it:html-placeholders',
+    transformIndexHtml(html) {
+      const verification = /^[A-Za-z0-9_-]+$/.test(GOOGLE_SITE_VERIFICATION)
+        ? `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}" />`
+        : '';
+      return html
+        .replaceAll('%SITE_URL%', SITE_URL)
+        .replaceAll('%BASE_PATH%', BASE)
+        .replace('<!--google-site-verification-->', verification);
     },
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: BASE,
-  plugins: [react(), seoFiles()],
+  plugins: [react(), htmlPlaceholders()],
+  define: {
+    __SITE_URL__: JSON.stringify(SITE_URL),
+    __BASE_PATH__: JSON.stringify(BASE),
+  },
   build: {
     target: 'es2020',
     sourcemap: false,
     chunkSizeWarningLimit: 600,
+    // The server build (used only to pre-render the pages) must not copy public/ again.
+    copyPublicDir: !isSsrBuild,
   },
   test: {
     environment: 'jsdom',
@@ -53,4 +53,4 @@ export default defineConfig({
     testTimeout: 30000,
     css: false,
   },
-});
+}));

@@ -32,7 +32,7 @@ export function FindingsPage() {
           if (f.kind === 'fall') {
             detail = `${formatPercent(f.from)} in ${f.startYear} → ${formatPercent(f.to)} in ${f.endYear}`;
             chart = <MiniLine points={f.series} colour={styles[FINDINGS_COUNTRY].fill} label={`${label}: share added in ${api.countryName(FINDINGS_COUNTRY)}`} />;
-            link = { href: `#/time?country=${FINDINGS_COUNTRY}&sectors=${f.sectorId}&year=${f.endYear}`, text: `See ${label.toLowerCase()} over time` };
+            link = { href: hrefFor(`/time?country=${FINDINGS_COUNTRY}&sectors=${f.sectorId}&year=${f.endYear}`), text: `See ${label.toLowerCase()} over time` };
           } else if (f.kind === 'highest') {
             detail = `of the value bought in ${api.countryName(FINDINGS_COUNTRY)} was added there, ${f.year}`;
             chart = (
@@ -53,7 +53,7 @@ export function FindingsPage() {
                 ]}
               />
             );
-            link = { href: `#/compare?sector=${f.sectorId}&year=${f.year}`, text: 'Compare the three countries' };
+            link = { href: hrefFor(`/compare?sector=${f.sectorId}&year=${f.year}`), text: 'Compare the three countries' };
           }
           return (
             <li key={f.kind} className="card finding">

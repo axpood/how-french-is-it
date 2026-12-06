@@ -4,7 +4,7 @@
     {
       "width": 320,
       "route": "/",
-      "title": "How French Is It? – Where the value of what France buys is made",
+      "title": "The French share of what France buys · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -18,7 +18,7 @@
     {
       "width": 320,
       "route": "/quiz",
-      "title": "Quiz · How French Is It?",
+      "title": "Quiz: guess how French each sector is · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -32,7 +32,7 @@
     {
       "width": 320,
       "route": "/findings",
-      "title": "Findings · How French Is It?",
+      "title": "Key findings from OECD value added data · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -46,7 +46,7 @@
     {
       "width": 320,
       "route": "/explorer",
-      "title": "Explorer · How French Is It?",
+      "title": "Explorer: origin of value by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -60,7 +60,7 @@
     {
       "width": 320,
       "route": "/overview",
-      "title": "Overview · How French Is It?",
+      "title": "Sectors ranked by domestic value added · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -74,7 +74,7 @@
     {
       "width": 320,
       "route": "/time",
-      "title": "Over time · How French Is It?",
+      "title": "Over time: the domestic share by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -88,7 +88,7 @@
     {
       "width": 320,
       "route": "/compare",
-      "title": "Compare · How French Is It?",
+      "title": "Compare countries sector by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -102,7 +102,7 @@
     {
       "width": 320,
       "route": "/method",
-      "title": "Method · How French Is It?",
+      "title": "Method: how the shares are calculated · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -116,7 +116,7 @@
     {
       "width": 320,
       "route": "/limitations",
-      "title": "Limitations · How French Is It?",
+      "title": "Limitations: what the data cannot tell · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -130,7 +130,7 @@
     {
       "width": 320,
       "route": "/sources",
-      "title": "Sources · How French Is It?",
+      "title": "Sources: OECD TiVA data and licences · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -158,7 +158,7 @@
     {
       "width": 768,
       "route": "/",
-      "title": "How French Is It? – Where the value of what France buys is made",
+      "title": "The French share of what France buys · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -172,7 +172,7 @@
     {
       "width": 768,
       "route": "/quiz",
-      "title": "Quiz · How French Is It?",
+      "title": "Quiz: guess how French each sector is · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -186,7 +186,7 @@
     {
       "width": 768,
       "route": "/findings",
-      "title": "Findings · How French Is It?",
+      "title": "Key findings from OECD value added data · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -200,7 +200,7 @@
     {
       "width": 768,
       "route": "/explorer",
-      "title": "Explorer · How French Is It?",
+      "title": "Explorer: origin of value by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -214,7 +214,7 @@
     {
       "width": 768,
       "route": "/overview",
-      "title": "Overview · How French Is It?",
+      "title": "Sectors ranked by domestic value added · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -228,7 +228,7 @@
     {
       "width": 768,
       "route": "/time",
-      "title": "Over time · How French Is It?",
+      "title": "Over time: the domestic share by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -242,7 +242,7 @@
     {
       "width": 768,
       "route": "/compare",
-      "title": "Compare · How French Is It?",
+      "title": "Compare countries sector by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -256,7 +256,7 @@
     {
       "width": 768,
       "route": "/method",
-      "title": "Method · How French Is It?",
+      "title": "Method: how the shares are calculated · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -270,7 +270,7 @@
     {
       "width": 768,
       "route": "/limitations",
-      "title": "Limitations · How French Is It?",
+      "title": "Limitations: what the data cannot tell · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -284,7 +284,7 @@
     {
       "width": 768,
       "route": "/sources",
-      "title": "Sources · How French Is It?",
+      "title": "Sources: OECD TiVA data and licences · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -312,7 +312,7 @@
     {
       "width": 1280,
       "route": "/",
-      "title": "How French Is It? – Where the value of what France buys is made",
+      "title": "The French share of what France buys · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -326,7 +326,7 @@
     {
       "width": 1280,
       "route": "/quiz",
-      "title": "Quiz · How French Is It?",
+      "title": "Quiz: guess how French each sector is · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -340,7 +340,7 @@
     {
       "width": 1280,
       "route": "/findings",
-      "title": "Findings · How French Is It?",
+      "title": "Key findings from OECD value added data · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -354,7 +354,7 @@
     {
       "width": 1280,
       "route": "/explorer",
-      "title": "Explorer · How French Is It?",
+      "title": "Explorer: origin of value by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -368,7 +368,7 @@
     {
       "width": 1280,
       "route": "/overview",
-      "title": "Overview · How French Is It?",
+      "title": "Sectors ranked by domestic value added · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -382,7 +382,7 @@
     {
       "width": 1280,
       "route": "/time",
-      "title": "Over time · How French Is It?",
+      "title": "Over time: the domestic share by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -396,7 +396,7 @@
     {
       "width": 1280,
       "route": "/compare",
-      "title": "Compare · How French Is It?",
+      "title": "Compare countries sector by sector · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -410,7 +410,7 @@
     {
       "width": 1280,
       "route": "/method",
-      "title": "Method · How French Is It?",
+      "title": "Method: how the shares are calculated · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -424,7 +424,7 @@
     {
       "width": 1280,
       "route": "/limitations",
-      "title": "Limitations · How French Is It?",
+      "title": "Limitations: what the data cannot tell · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -438,7 +438,7 @@
     {
       "width": 1280,
       "route": "/sources",
-      "title": "Sources · How French Is It?",
+      "title": "Sources: OECD TiVA data and licences · How French Is It?",
       "h1": 1,
       "headingSkips": 0,
       "overflowX": 0,
@@ -667,7 +667,7 @@
       "width": 320,
       "check": "a bar on Overview opens the Explorer with the same settings",
       "ok": true,
-      "value": "/explorer?country=FRA&sector=Q&year=2022"
+      "value": "http://localhost:4173/how-french-is-it/explorer/?country=FRA&sector=Q&year=2022"
     },
     {
       "width": 768,
@@ -684,7 +684,7 @@
       "width": 768,
       "check": "a bar on Overview opens the Explorer with the same settings",
       "ok": true,
-      "value": "/explorer?country=FRA&sector=Q&year=2022"
+      "value": "http://localhost:4173/how-french-is-it/explorer/?country=FRA&sector=Q&year=2022"
     },
     {
       "width": 1280,
@@ -701,7 +701,109 @@
       "width": 1280,
       "check": "a bar on Overview opens the Explorer with the same settings",
       "ok": true,
-      "value": "/explorer?country=FRA&sector=Q&year=2022"
+      "value": "http://localhost:4173/how-french-is-it/explorer/?country=FRA&sector=Q&year=2022"
+    }
+  ],
+  "seo": [
+    {
+      "check": "old link #/ redirects",
+      "ok": true,
+      "value": "http://localhost:4173/how-french-is-it/"
+    },
+    {
+      "check": "old link #/quiz redirects",
+      "ok": true,
+      "value": "http://localhost:4173/how-french-is-it/quiz/"
+    },
+    {
+      "check": "old link #/sources redirects",
+      "ok": true,
+      "value": "http://localhost:4173/how-french-is-it/sources/"
+    },
+    {
+      "check": "old link #/explorer?country=NLD&sector=C10T12&year=2022 redirects",
+      "ok": true,
+      "value": "http://localhost:4173/how-french-is-it/explorer/?country=NLD&sector=C10T12&year=2022"
+    },
+    {
+      "check": "old Explorer link keeps its settings (country NLD)",
+      "ok": true,
+      "value": "NLD"
+    },
+    {
+      "check": "menu link opens Method without reloading and updates title and canonical",
+      "ok": true,
+      "value": "{\"same\":true,\"title\":\"Method: how the shares are calculated · How French Is It?\",\"canonical\":\"https://axpood.github.io/how-french-is-it/method/\",\"h1\":\"Method\"}"
+    },
+    {
+      "check": "Back returns to the home page",
+      "ok": true,
+      "value": "http://localhost:4173/how-french-is-it/"
+    },
+    {
+      "check": "settings go into the query; canonical stays the bare page address",
+      "ok": true,
+      "value": "{\"url\":\"http://localhost:4173/how-french-is-it/compare/?sector=C29&year=2020\",\"canonical\":\"https://axpood.github.io/how-french-is-it/compare/\"}"
+    },
+    {
+      "check": "no console error or warning during these checks",
+      "ok": true,
+      "value": ""
+    },
+    {
+      "check": "JavaScript off: / answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 1124 chars"
+    },
+    {
+      "check": "JavaScript off: /quiz answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 529 chars"
+    },
+    {
+      "check": "JavaScript off: /findings answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 2401 chars"
+    },
+    {
+      "check": "JavaScript off: /explorer answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 1540 chars"
+    },
+    {
+      "check": "JavaScript off: /overview answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 2328 chars"
+    },
+    {
+      "check": "JavaScript off: /time answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 2148 chars"
+    },
+    {
+      "check": "JavaScript off: /compare answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 1457 chars"
+    },
+    {
+      "check": "JavaScript off: /method answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 5180 chars"
+    },
+    {
+      "check": "JavaScript off: /limitations answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 2011 chars"
+    },
+    {
+      "check": "JavaScript off: /sources answers 200 with one h1 and its text",
+      "ok": true,
+      "value": "200, h1 1, 3141 chars"
+    },
+    {
+      "check": "unknown address answers 404 with \"Page not found\" and stays there",
+      "ok": true,
+      "value": "404 Page not found http://localhost:4173/how-french-is-it/not-a-page/"
     }
   ]
 }

@@ -72,7 +72,7 @@ describe('Home', () => {
     renderAt('/');
     const lead = document.querySelector('.hero__lead')!.textContent!;
     expect(lead.trim().split(/\s+/).length).toBeLessThanOrEqual(12);
-    expect(screen.getByRole('link', { name: 'Start the quiz' })).toHaveAttribute('href', '#/quiz');
+    expect(screen.getByRole('link', { name: 'Start the quiz' })).toHaveAttribute('href', '/how-french-is-it/quiz/');
     expect(screen.getByRole('link', { name: 'See the data' })).toBeInTheDocument();
     const share = formatPercent(api.getShare('FRA', '_T', 2022));
     expect(screen.getByText(share)).toBeInTheDocument();
@@ -129,7 +129,8 @@ describe('Navigation', () => {
   it('marks the current page and opens the mobile menu', async () => {
     const user = userEvent.setup();
     renderAt('/compare');
-    expect(screen.getByRole('link', { name: 'Compare' })).toHaveAttribute('aria-current', 'page');
+    const mainNav = screen.getByRole('navigation', { name: 'Main' });
+    expect(within(mainNav).getByRole('link', { name: 'Compare' })).toHaveAttribute('aria-current', 'page');
     const toggle = screen.getByRole('button', { name: 'Menu' });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await user.click(toggle);
@@ -141,10 +142,10 @@ describe('Navigation', () => {
 
   it('updates the document title on every route, including the not-found page', () => {
     const expected: Record<string, string> = {
-      '/quiz': 'Quiz · How French Is It?',
-      '/overview': 'Overview · How French Is It?',
-      '/findings': 'Findings · How French Is It?',
-      '/time': 'Over time · How French Is It?',
+      '/quiz': 'Quiz: guess how French each sector is · How French Is It?',
+      '/overview': 'Sectors ranked by domestic value added · How French Is It?',
+      '/findings': 'Key findings from OECD value added data · How French Is It?',
+      '/time': 'Over time: the domestic share by sector · How French Is It?',
       '/nowhere': 'Page not found · How French Is It?',
     };
     for (const [path, title] of Object.entries(expected)) {
@@ -197,18 +198,15 @@ describe('Accessibility (axe-core in jsdom; colour contrast is checked in the re
 
 describe('Meta description per route', () => {
   it('sets a different description for each page, with no figure in it', () => {
-    const meta = document.createElement('meta');
-    meta.name = 'description';
-    document.head.appendChild(meta);
     const seen = new Set<string>();
     for (const path of ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources']) {
       const { unmount } = renderAt(path);
+      const meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')!;
       expect(meta.content.length, path).toBeGreaterThan(40);
       expect(meta.content, path).not.toMatch(/\d+(\.\d+)?%/);
       seen.add(meta.content);
       unmount();
     }
     expect(seen.size).toBe(10);
-    meta.remove();
   });
 });
