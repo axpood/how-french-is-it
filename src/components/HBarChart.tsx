@@ -19,12 +19,12 @@ const ROW_H = 44;
 const GAP = 14;
 
 /** Horizontal bars on a 0–100 % scale, with the value written next to each bar. */
-export function HBarChart({ rows, label, labelWidth = 120 }: { rows: HBarRow[]; label: string; labelWidth?: number }) {
+export function HBarChart({ rows, label, labelWidth = 140 }: { rows: HBarRow[]; label: string; labelWidth?: number }) {
   const prefix = safeId(useId());
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const narrow = width < 420;
   const lw = narrow ? 0 : labelWidth;
-  const valueSpace = 60;
+  const valueSpace = 68;
   const trackW = Math.max(80, width - lw - valueSpace);
   const rowBlock = narrow ? ROW_H + 22 : ROW_H;
   const height = rows.length * rowBlock + (rows.length - 1) * GAP + 26;

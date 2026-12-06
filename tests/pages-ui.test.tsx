@@ -46,7 +46,7 @@ describe('Time', () => {
   it('reads one year at a time with the year slider', async () => {
     renderAt('/time');
     const slider = screen.getByRole('slider', { name: 'Year' });
-    expect(slider).toHaveAttribute('aria-valuetext', `2022: ${formatPercent(api.getShare('FRA', 'C29', 2022))}`);
+    expect(slider).toHaveAttribute('aria-valuetext', `2022: Motor vehicles ${formatPercent(api.getShare('FRA', 'C29', 2022))}`);
     slider.focus();
     const { fireEvent } = await import('@testing-library/react');
     fireEvent.change(slider, { target: { value: '9' } });

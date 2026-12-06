@@ -494,6 +494,28 @@ a:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: end;
   }
+  .controls--time {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Labels on one row, controls on the next, even when one label wraps (baseline defect B5). */
+  @supports (grid-template-rows: subgrid) {
+    .controls {
+      align-items: stretch;
+    }
+    .controls > .field {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      align-items: end;
+      gap: 0.35rem;
+    }
+  }
+}
+
+@media (min-width: 1100px) {
+  .controls--time {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .field {
@@ -885,7 +907,7 @@ a:hover {
 
 .stacked__value {
   fill: #ffffff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   font-family: var(--font);
 }
@@ -897,13 +919,13 @@ a:hover {
 
 .axis-label {
   fill: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
   font-family: var(--font);
 }
 
 .bar-label {
   fill: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   font-family: var(--font);
 }
@@ -911,13 +933,137 @@ a:hover {
 .bar-value,
 .point-label {
   fill: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   font-family: var(--font);
 }
 
 .track {
   fill: #eef1f6;
+}
+
+.band {
+  fill: #eef1f6;
+}
+
+.band-label {
+  fill: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font);
+}
+
+.band-rule {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.selected-year {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.mini-chart {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0.5rem 0 0.75rem;
+  overflow: visible;
+}
+
+.mini-chart__label {
+  fill: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font);
+}
+
+.mini-chart__axis {
+  fill: var(--muted);
+  font-size: 16px;
+  font-family: var(--font);
+}
+
+.mini-bars {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+  max-width: 420px;
+}
+
+.mini-bars__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label value'
+    'bar bar';
+  gap: 0.25rem 0.75rem;
+}
+
+.mini-bars__label {
+  grid-area: label;
+  font-weight: 600;
+}
+
+.mini-bars__value {
+  grid-area: value;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-bars__bar {
+  grid-area: bar;
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.findings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .findings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.finding article > :last-child {
+  margin-bottom: 0;
+}
+
+.finding__figure {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.finding__number {
+  display: block;
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.finding__detail {
+  color: var(--muted);
+}
+
+.finding__note {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.years-panel {
+  margin-top: 1rem;
 }
 
 .legend {

@@ -13,7 +13,7 @@ interface Props {
 }
 
 const BAR_HEIGHT = 56;
-const MIN_LABEL_WIDTH = 48;
+const MIN_LABEL_WIDTH = 60;
 
 /** One horizontal bar split by origin of value added (stacked to 100%). */
 export function StackedBar({ origins, styles, label }: Props) {
@@ -38,7 +38,7 @@ export function StackedBar({ origins, styles, label }: Props) {
             const style = styles[origin.code];
             const text = formatPercent(origin.share);
             const showLabel = w >= MIN_LABEL_WIDTH;
-            const pillW = Math.min(w - 6, text.length * 8 + 12);
+            const pillW = Math.min(w - 6, text.length * 9 + 14);
             return (
               <g key={origin.code}>
                 <rect x={sx} y={0} width={Math.max(0, w)} height={BAR_HEIGHT} fill={fillFor(prefix, origin.code, style)} stroke="#FFFFFF" strokeWidth={2} />

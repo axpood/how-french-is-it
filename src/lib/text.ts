@@ -80,9 +80,9 @@ export function compareSentence(ds: Dataset, sectorId: string, year: number, cou
   const bottom = sorted[sorted.length - 1];
   const fmt = (r: { name: string; share: number }) => `${countrySubject(r.name)} (${formatPercent(r.share)})`;
   if (formatPercent(top.share) === formatPercent(bottom.share)) {
-    return `Of the value of ${phrase} bought in each country in ${year}, the share added at home was the same in all three: ${formatPercent(top.share)}.`;
+    return `Of the value of ${phrase} bought in each country in ${year}, the share added in the same country was the same in all three: ${formatPercent(top.share)}.`;
   }
-  let text = `Of the value of ${phrase} bought in each country in ${year}, the share added at home was highest in ${fmt(top)} and lowest in ${fmt(bottom)}.`;
+  let text = `Of the value of ${phrase} bought in each country in ${year}, the share added in the same country was highest in ${fmt(top)} and lowest in ${fmt(bottom)}.`;
   const middle = sorted.slice(1, -1);
   if (middle.length > 0) {
     const rest = joinList(middle.map((m) => `${countrySubject(m.name)}: ${formatPercent(m.share)}`));
@@ -98,4 +98,17 @@ export function timeSentence(ds: Dataset, country: string, sectorId: string, yea
   const name = countryName(ds, country);
   const base = `In ${year}, ${formatPercent(point.share)} of the value of ${sectorPhrase(sectorId)} bought ${inCountry(name)} was added ${inCountry(name)}.`;
   return point.projection ? `${base} This year is an extrapolated estimate.` : base;
+}
+
+/**
+ * Reading sentence for several sectors in the same year (Over time page).
+ * One sector: the same sentence as timeSentence.
+ */
+export function multiTimeSentence(ds: Dataset, country: string, sectorIds: string[], year: number): string {
+  if (sectorIds.length === 0) return '';
+  if (sectorIds.length === 1) return timeSentence(ds, country, sectorIds[0], year);
+  const name = countryName(ds, country);
+  const parts = sectorIds.map((id) => `${formatPercent(getShare(ds, country, id, year))} for ${sectorPhrase(id)}`);
+  const base = `In ${year}, the share of the value bought ${inCountry(name)} that was added ${inCountry(name)} was ${joinList(parts)}.`;
+  return ds.projectionYears.includes(year) ? `${base} This year is an extrapolated estimate.` : base;
 }
