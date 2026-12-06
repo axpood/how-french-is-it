@@ -1,5 +1,6 @@
 import { useData } from '../components/DataContext';
 import { PageHeader } from '../components/ui';
+import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
 
 const ACCESSED = '5 December 2026';
 
@@ -84,9 +85,17 @@ export function SourcesPage() {
       </ol>
       <section className="card prose" aria-labelledby="attr-title">
         <h2 id="attr-title">Attribution</h2>
+        <p>{OECD_ATTRIBUTION}</p>
         <p>
-          Source: OECD (2026), Trade in Value Added (TiVA) 2026 edition: Origin of value added in final demand. Shares, groupings and
-          sentences are calculated by this site from the OECD data; the OECD does not endorse this site.
+          Data licence: CC BY 4.0. Code licence: MIT (file LICENSE in the <a href={REPO_URL} rel="noopener noreferrer">project repository</a>).
+        </p>
+      </section>
+      <section className="card prose" aria-labelledby="rebuild-title">
+        <h2 id="rebuild-title">Rebuild the data yourself</h2>
+        <p>
+          The raw OECD and INSEE files are stored unchanged in the repository (folder <code>data/raw/</code>). After{' '}
+          <code>npm ci</code>, the command <code>npm run build:data</code> rebuilds <code>src/data/dataset.json</code> from them, and{' '}
+          <code>npm run check:data</code> checks that the published file matches the raw files exactly.
         </p>
       </section>
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ROUTES, hrefFor } from './router';
+import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
 
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
@@ -65,13 +66,29 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p>
-            Data: OECD, Trade in Value Added (TiVA) 2026 edition, licensed under CC BY 4.0. Shares are calculated by this site from
-            the OECD figures; the OECD does not endorse this site.
+            {OECD_ATTRIBUTION} Data licence:{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">
+              CC BY 4.0
+            </a>
+            .
           </p>
-          <p>
-            No cookies, no tracking, no data about you is stored. <a href={hrefFor('/sources')}>Sources</a> ·{' '}
-            <a href={hrefFor('/method')}>Method</a> · <a href={hrefFor('/limitations')}>Limitations</a>
-          </p>
+          <p>Code licence: MIT. No cookies, no tracking, no data about you is stored.</p>
+          <ul className="footer-links">
+            <li>
+              <a href={REPO_URL} rel="noopener noreferrer">
+                Source code on GitHub
+              </a>
+            </li>
+            <li>
+              <a href={hrefFor('/sources')}>Sources</a>
+            </li>
+            <li>
+              <a href={hrefFor('/method')}>Method</a>
+            </li>
+            <li>
+              <a href={hrefFor('/limitations')}>Limitations</a>
+            </li>
+          </ul>
         </div>
       </footer>
     </>

@@ -2,7 +2,8 @@ import { useEffect, useId, useState } from 'react';
 import { useData } from '../components/DataContext';
 import { LineLegend, MultiLineChart, type LineSeries } from '../components/MultiLineChart';
 import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
-import { DataErrorMessage, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { csvFileName, domesticRows } from '../lib/csv';
 import { CONSUMERS } from '../components/options';
 import { SECTOR_SERIES_STYLES } from '../lib/colours';
 import { formatPercent } from '../lib/format';
@@ -153,6 +154,13 @@ export function TimePage() {
             </tbody>
           </table>
         </div>
+        <DownloadCsv
+          fileName={csvFileName('over-time', country, ...chosen)}
+          rows={domesticRows(
+            dataset,
+            years.flatMap((y) => chosen.map((sectorId) => ({ country, sectorId, year: y }))),
+          )}
+        />
       </>
     );
   } catch (error) {

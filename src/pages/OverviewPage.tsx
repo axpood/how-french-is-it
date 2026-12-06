@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useData } from '../components/DataContext';
 import { RankingChart, type RankingRow } from '../components/RankingChart';
 import { explorerHref, hrefFor } from '../components/router';
-import { DataErrorMessage, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { csvFileName, domesticRows } from '../lib/csv';
 import { CONSUMERS, yearOptions } from '../components/options';
 import { formatPercent } from '../lib/format';
 import { overviewSentence, rankSectors, type RankedSector } from '../lib/overview';
@@ -96,6 +97,13 @@ export function OverviewPage() {
             </tbody>
           </table>
         </div>
+        <DownloadCsv
+          fileName={csvFileName('overview', country, year)}
+          rows={domesticRows(
+            dataset,
+            [...detailed, ...aggregates].map((r) => ({ country, sectorId: r.sectorId, year })),
+          )}
+        />
       </>
     );
   } catch (error) {

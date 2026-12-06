@@ -14,3 +14,7 @@ export function siteUrl(): string {
   if (typeof window !== 'undefined') return `${window.location.origin}${import.meta.env.BASE_URL}`;
   return '';
 }
+
+/** OECD attribution, used word for word on the Sources page and in the footer. */
+export const OECD_ATTRIBUTION =
+  'Source: OECD (2026), Trade in Value Added (TiVA) 2026 edition: Origin of value added in final demand. Shares, groupings and sentences are calculated by this site from the OECD data; the OECD does not endorse this site.';

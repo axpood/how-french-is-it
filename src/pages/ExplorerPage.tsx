@@ -3,7 +3,8 @@ import { useData } from '../components/DataContext';
 import { OriginTable } from '../components/OriginTable';
 import { StackedBar } from '../components/StackedBar';
 import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
-import { DataErrorMessage, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { csvFileName, originRows } from '../lib/csv';
 import { formatPercent } from '../lib/format';
 import { inCountry, sectorPhrase } from '../lib/text';
 import { QUIZ_YEAR } from '../lib/quiz';
@@ -65,6 +66,7 @@ export function ExplorerPage() {
           </p>
         </section>
         <OriginTable origins={origins} styles={styles} caption={`Origin of value added: ${label}`} />
+        <DownloadCsv fileName={csvFileName('explorer', country, sectorId, year)} rows={originRows(dataset, country, sectorId, year)} />
       </>
     );
   } catch (error) {

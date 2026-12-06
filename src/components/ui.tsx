@@ -1,4 +1,5 @@
 import { Component, useId, type ErrorInfo, type ReactNode } from 'react';
+import { downloadCsv, toCsv, type CsvRow } from '../lib/csv';
 
 /** Labelled native <select>. */
 export function SelectField<T extends string | number>({
@@ -101,5 +102,20 @@ export function PageHeader({ title, intro }: { title: string; intro?: ReactNode 
       </h1>
       {intro && <div className="page-header__intro">{intro}</div>}
     </header>
+  );
+}
+
+/** "Download the data (CSV)": exports exactly the rows given, generated in the browser. */
+export function DownloadCsv({ fileName, rows }: { fileName: string; rows: CsvRow[] }) {
+  const hintId = useId();
+  return (
+    <div className="download">
+      <button type="button" className="button button--secondary" aria-describedby={hintId} onClick={() => downloadCsv(fileName, toCsv(rows))}>
+        Download the data (CSV)
+      </button>
+      <p id={hintId} className="muted download__hint">
+        {rows.length} {rows.length === 1 ? 'line' : 'lines'}, exact values (not rounded), made in your browser. File: {fileName}
+      </p>
+    </div>
   );
 }

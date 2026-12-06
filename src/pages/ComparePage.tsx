@@ -3,7 +3,8 @@ import { useData } from '../components/DataContext';
 import { HBarChart } from '../components/HBarChart';
 import { LineLegend, MultiLineChart, type LineSeries } from '../components/MultiLineChart';
 import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
-import { DataErrorMessage, Notice, PageHeader, SelectField } from '../components/ui';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { csvFileName, domesticRows } from '../lib/csv';
 import { COUNTRY_MARKERS } from '../lib/colours';
 import { formatPercent } from '../lib/format';
 import { compareSentence, sectorPhrase } from '../lib/text';
@@ -96,6 +97,13 @@ export function ComparePage() {
             </tbody>
           </table>
         </div>
+        <DownloadCsv
+          fileName={csvFileName('compare', sectorId, year)}
+          rows={domesticRows(
+            dataset,
+            CONSUMERS.map((country) => ({ country, sectorId, year })),
+          )}
+        />
 
         <section className="card" aria-labelledby="years-title">
           <h2 id="years-title">All years for the three countries</h2>
@@ -137,6 +145,13 @@ export function ComparePage() {
                     </tbody>
                   </table>
                 </div>
+                <DownloadCsv
+                  fileName={csvFileName('compare-over-time', sectorId)}
+                  rows={domesticRows(
+                    dataset,
+                    dataset.years.flatMap((y) => CONSUMERS.map((country) => ({ country, sectorId, year: y }))),
+                  )}
+                />
               </>
             )}
           </div>
