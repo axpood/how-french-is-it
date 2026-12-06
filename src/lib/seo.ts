@@ -143,7 +143,7 @@ export function structuredData(path: string, dataset: Dataset, siteUrl: string):
       '@context': 'https://schema.org',
       '@type': 'Dataset',
       name: `${SITE_NAME} – origin of value added in final demand`,
-      description: `Shares of value added, by country of origin, in the final demand of ${consumerCountryList(dataset)} for ${dataset.sectors.length} sectors, taken from the ${dataset.meta.edition} (${dataset.meta.indicator}).`,
+      description: `Shares of value added, by country of origin, in the final demand of ${consumerCountryList(dataset)}, for a selection of sectors and for the totals of goods and services, taken from the ${dataset.meta.edition} (${dataset.meta.indicator}).`,
       url: canonicalUrl('/sources', siteUrl),
       inLanguage: 'en-GB',
       license: DATA_LICENCE_URL,

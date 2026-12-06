@@ -284,6 +284,8 @@ async function main() {
       });
       await pg.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Method' }).click();
       await pg.waitForURL(u('/method'));
+      // The <head> is updated in an effect just after the new page is painted: give it up to 2 s.
+      await pg.waitForFunction(() => document.title.startsWith('Method:'), null, { timeout: 2000 }).catch(() => {});
       const state = await pg.evaluate(() => ({ same: window.__samePage === true, title: document.title, canonical: document.querySelector('link[rel=canonical]')?.href, h1: document.querySelector('h1')?.textContent }));
       report.seo.push({ check: 'menu link opens Method without reloading and updates title and canonical', ok: state.same && state.h1 === 'Method' && state.canonical === 'https://axpood.github.io/how-french-is-it/method/' && state.title.startsWith('Method:'), value: JSON.stringify(state) });
       await pg.goBack();
