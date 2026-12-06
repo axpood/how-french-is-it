@@ -108,8 +108,22 @@ The scores did not move, and that is expected: Lighthouse's SEO category checks 
 
 Performance varies a little between runs (one earlier run gave the Quiz 89 on mobile; two reruns gave 100 with CLS 0 and TBT 10–80 ms). Performance was not one of the targets; it is reported for completeness.
 
+## After deployment (6 December 2026, evening)
+
+Checked on the public address in a real browser:
+
+- the 10 pages answer 200 with their own title, description, canonical, one `<h1>` and their text in the HTML; `sitemap.xml` lists the 10 addresses; JSON-LD parses on every page; an unknown address answers 404 with “Page not found”; no `robots.txt`;
+- the old link `…/#/explorer?country=NLD&sector=C10T12&year=2022` lands on `…/explorer/?country=NLD…` with the Netherlands selected;
+- the quiz plays through its 8 questions to the score screen.
+
+Done in the owner's accounts:
+
+- **Google Search Console**: URL-prefix property `https://axpood.github.io/how-french-is-it/` verified with the HTML file `public/google23546ad406564218.html` (keep it); `sitemap.xml` submitted; indexing requested for the home page, Quiz, Overview, Findings, Method and Sources.
+- **Rich Results Test**: `/sources/` first showed a critical issue (the OECD dataset in `isBasedOn` had no description); fixed, then 3 valid items (Breadcrumb, 2 Datasets) with one optional warning (`creator`). The home page shows “no items detected”, which is expected: `WebSite` is not a rich-result type.
+- **Bing Webmaster Tools**: site imported from Search Console; sitemap read with status Success, 10 URLs discovered.
+- **GitHub**: repository Website field set to the site address.
+
 ## Not verified here
 
 - Whether and when Google or Bing index the pages, and how they rank them.
-- Validation with Google's Rich Results Test and validator.schema.org (see `SEO_GUIDE.md`, 3.5). Only JSON syntax and content are checked automatically.
-- Lighthouse and axe on the live site: the audit sandbox cannot open `axpood.github.io` from the command line.
+- Lighthouse and axe on the live site (they were run on the same build locally).
