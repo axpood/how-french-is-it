@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useData } from '../components/DataContext';
 import { OriginTable } from '../components/OriginTable';
 import { StackedBar } from '../components/StackedBar';
-import { hrefFor } from '../components/router';
-import { DataErrorMessage, Notice, PageHeader, SelectField } from '../components/ui';
+import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
+import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
+import { csvFileName, originRows } from '../lib/csv';
 import { formatPercent } from '../lib/format';
 import { inCountry, sectorPhrase } from '../lib/text';
 import { QUIZ_YEAR } from '../lib/quiz';
@@ -11,9 +12,25 @@ import { CONSUMERS, yearOptions } from '../components/options';
 
 export function ExplorerPage() {
   const { api, dataset, styles } = useData();
-  const [country, setCountry] = useState('FRA');
-  const [sectorId, setSectorId] = useState('C29');
-  const [year, setYear] = useState<number>(QUIZ_YEAR);
+  // Settings can come from the address (links from the Overview page and the quiz); invalid values fall back to the defaults.
+  const [initial] = useState(() => {
+    const p = hashParams();
+    const c = p.get('country') ?? '';
+    const s = p.get('sector') ?? '';
+    const y = Number(p.get('year'));
+    return {
+      country: CONSUMERS.includes(c) ? c : 'FRA',
+      sectorId: dataset.sectors.some((x) => x.id === s) ? s : 'C29',
+      year: dataset.years.includes(y) ? y : QUIZ_YEAR,
+    };
+  });
+  const [country, setCountry] = useState(initial.country);
+  const [sectorId, setSectorId] = useState(initial.sectorId);
+  const [year, setYear] = useState<number>(initial.year);
+
+  useEffect(() => {
+    replaceHashQuery('/explorer', { country, sector: sectorId, year: String(year) });
+  }, [country, sectorId, year]);
 
   let content;
   let announcement = '';
@@ -49,6 +66,7 @@ export function ExplorerPage() {
           </p>
         </section>
         <OriginTable origins={origins} styles={styles} caption={`Origin of value added: ${label}`} />
+        <DownloadCsv fileName={csvFileName('explorer', country, sectorId, year)} rows={originRows(dataset, country, sectorId, year)} />
       </>
     );
   } catch (error) {

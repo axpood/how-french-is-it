@@ -1,6 +1,6 @@
 import { useData } from '../components/DataContext';
 import { hrefFor } from '../components/router';
-import { PageHeader } from '../components/ui';
+import { PageHeader, TableWrap } from '../components/ui';
 import { formatPercent } from '../lib/format';
 import { CLOSE_THRESHOLD, POINTS_PER_PERCENTAGE_POINT, QUIZ_YEAR } from '../lib/quiz';
 
@@ -133,7 +133,7 @@ export function MethodPage() {
           INSEE published the same concept (domestic value added in French final demand) using different input-output tables (
           {benchmarks.tables}). Comparison for the same year:
         </p>
-        <div className="table-wrap" role="region" aria-label="Table: cross-check with INSEE" tabIndex={0}>
+        <TableWrap label="Table: cross-check with INSEE">
           <table className="data-table">
             <caption>France, {compared[0]?.year}: share of value added in France</caption>
             <thead>
@@ -168,7 +168,7 @@ export function MethodPage() {
               })}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <p>
           For 2019, INSEE gives {context2019.map((b) => `${formatPercent(b.value)} (${b.label.toLowerCase()})`).join(' and ')}; 2019 is
           not among the years published by the OECD for this breakdown. The gaps of one to three points come from the different tables

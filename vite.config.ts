@@ -5,10 +5,10 @@ import react from '@vitejs/plugin-react';
 /**
  * Public URL of the deployed site. GitHub Actions sets SITE_URL to
  * https://<owner>.github.io/how-french-is-it/ (see .github/workflows/deploy.yml).
- * Locally it falls back to a placeholder that docs/PUBLISH.md explains.
+ * Locally it falls back to the address of the live site.
  */
 const BASE = '/how-french-is-it/';
-const SITE_URL = (process.env.SITE_URL ?? 'https://YOUR-GITHUB-USERNAME.github.io/how-french-is-it/').replace(/\/?$/, '/');
+const SITE_URL = (process.env.SITE_URL ?? 'https://axpood.github.io/how-french-is-it/').replace(/\/?$/, '/');
 
 /** Writes sitemap.xml and robots.txt, and fills absolute URLs in index.html. */
 function seoFiles(): Plugin {
@@ -18,7 +18,7 @@ function seoFiles(): Plugin {
       return html.replaceAll('%SITE_URL%', SITE_URL);
     },
     generateBundle() {
-      const today = '2026-12-05';
+      const today = new Date().toISOString().slice(0, 10);
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>

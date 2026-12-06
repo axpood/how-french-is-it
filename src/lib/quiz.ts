@@ -77,6 +77,50 @@ export function bestAndWorst(results: QuestionResult[]): { best: QuestionResult[
   };
 }
 
+export interface EstimateSummary {
+  over: number;
+  under: number;
+  exact: number;
+  total: number;
+}
+
+/** How many guesses were above, below or equal to the official figure. */
+export function estimateSummary(results: QuestionResult[]): EstimateSummary {
+  const over = results.filter((r) => r.estimate > r.actual).length;
+  const under = results.filter((r) => r.estimate < r.actual).length;
+  return { over, under, exact: results.length - over - under, total: results.length };
+}
+
+/**
+ * "You overestimated the share added in France in 5 of 8 sectors and underestimated it in 3."
+ * Counts of zero are left out of the sentence.
+ */
+export function summarySentence(summary: EstimateSummary, placeName: string): string {
+  const { over, under, exact, total } = summary;
+  const subject = `You overestimated the share added in ${placeName}`;
+  if (total === 0) return '';
+  if (over === total) return `${subject} in all ${total} ${total === 1 ? 'sector' : 'sectors'}.`;
+  const rest: string[] = [];
+  if (under > 0) rest.push(under === total - over && over === 0 ? 'you underestimated it in all of them' : `underestimated it in ${under}`);
+  if (exact > 0) rest.push(`matched it exactly in ${exact}`);
+  if (over === 0) {
+    const tail = rest.length === 2 ? `${rest[0].replace(/^underestimated/, 'you underestimated')} and ${rest[1]}` : rest[0].replace(/^underestimated/, 'you underestimated').replace(/^matched/, 'you matched');
+    return `${subject} in none of the ${total} sectors: ${tail}.`;
+  }
+  return `${subject} in ${over} of ${total} sectors${rest.length === 2 ? `, ${rest[0]} and ${rest[1]}` : ` and ${rest[0]}`}.`;
+}
+
+/** Plain text copied by "Copy my result". Contains no personal data. */
+export function resultText({ score, best, worst, url }: { score: number; best: string[]; worst: string[]; url: string }): string {
+  return [
+    'How French Is It? – my quiz result',
+    `Score: ${Math.round(score)} / 100`,
+    `Best estimated: ${best.join(', ')}`,
+    `Least well estimated: ${worst.join(', ')}`,
+    `Try it: ${url}`,
+  ].join('\n');
+}
+
 function assertShare(value: number, name: string): void {
   if (!Number.isFinite(value) || value < 0 || value > 100) {
     throw new RangeError(`The ${name} must be a number between 0 and 100 (received ${value}).`);

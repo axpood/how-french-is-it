@@ -76,3 +76,27 @@ These values feed the cross-check test and the table on the Method page.
 ## 8. Reproducibility
 
 `npm run check:data` rebuilds both JSON files in memory and fails if they differ by a single byte from the committed files. Two consecutive builds give the same SHA-256 checksums. Output keys are always written in the same order, and the script uses no clock or random number.
+
+## Findings page: fixed rules
+
+The Findings page (`#/findings`) shows exactly three facts. They are chosen by the fixed rules below, implemented in `src/lib/findings.ts`, and every number is read from `src/data/dataset.json` at run time. If the data changes, the facts are recomputed with the same rules; nothing is written by hand.
+
+Definitions used by all three rules:
+
+- **Detailed sectors**: the 13 sectors of the dataset minus the three totals `C` (all manufactured goods), `GTT` (all services) and `_T` (all goods and services), which overlap the others (`AGGREGATE_SECTORS` in `src/lib/overview.ts`). With the current data there are 10 detailed sectors.
+- **First year**: the earliest year in the dataset (currently 1995).
+- **Latest published year**: the latest year that is not in `projectionYears` (currently 2022). Extrapolated years (2023, 2024) are never used for a finding.
+- **Share**: the share of the value of a sector bought in a country that was added in that same country (`getShare`).
+- **Ties**: if two sectors have exactly the same value for a rule, the one listed first in the dataset is kept.
+
+| Finding | Rule |
+|---|---|
+| (a) Biggest fall | For France, the detailed sector with the most negative value of *share in the latest published year − share in the first year*, in percentage points. If no sector fell, the page says so and shows the sector with the smallest rise. |
+| (b) Highest share | For France, the detailed sector with the highest share in the latest published year. |
+| (c) Largest gap | The detailed sector with the largest absolute difference, in percentage points, between the share in France and the share in Germany, both in the latest published year. The sentence says which country is higher. |
+
+Each sentence is built from a fixed template in `findingText()` with the values injected and rounded to one decimal at display time only. The page adds no explanation of causes; it links to the Method and Limitations pages instead. Tests in `tests/findings-time-compare.test.tsx` recompute the findings on a synthetic dataset whose answers are known in advance (including the “no sector fell” and “no gap” cases) and check that no template can print `undefined` or `NaN`.
+
+## Overview page: ranking rule
+
+The Overview page (`#/overview`) ranks the 10 detailed sectors from the highest to the lowest share for the chosen country and year (`rankSectors()` in `src/lib/overview.ts`). The three totals are shown in a separate list and are never ranked with the detailed sectors. The reading sentence names the first and last detailed sectors and adds “… is an extrapolated estimate” for 2023 and 2024.

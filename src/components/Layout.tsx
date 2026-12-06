@@ -1,15 +1,36 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ROUTES, hrefFor } from './router';
+import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
+
+export const HOME_TITLE = 'How French Is It? – Where the value of what France buys is made';
 
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Escape closes the mobile menu and returns focus to the Menu button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   const firstRender = useRef(true);
 
   // On every route change after the first: close the menu, scroll up and move focus to the page title.
   useEffect(() => {
     const route = ROUTES.find((r) => r.path === path);
-    document.title = route && route.path !== '/' ? `${route.title} · How French Is It?` : 'How French Is It? – Where the value of what France buys is made';
+    if (!route) document.title = 'Page not found · How French Is It?';
+    else document.title = route.path === '/' ? HOME_TITLE : `${route.title} · How French Is It?`;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const home = ROUTES[0].description;
+    if (meta) meta.content = route ? route.description : home;
     setMenuOpen(false);
     if (firstRender.current) {
       firstRender.current = false;
@@ -39,6 +60,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
           </a>
           <nav aria-label="Main" className="nav">
             <button
+              ref={toggleRef}
               type="button"
               className="nav__toggle"
               aria-expanded={menuOpen}
@@ -65,13 +87,29 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p>
-            Data: OECD, Trade in Value Added (TiVA) 2026 edition, licensed under CC BY 4.0. Shares are calculated by this site from
-            the OECD figures; the OECD does not endorse this site.
+            {OECD_ATTRIBUTION} Data licence:{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">
+              CC BY 4.0
+            </a>
+            .
           </p>
-          <p>
-            No cookies, no tracking, no data about you is stored. <a href={hrefFor('/sources')}>Sources</a> ·{' '}
-            <a href={hrefFor('/method')}>Method</a> · <a href={hrefFor('/limitations')}>Limitations</a>
-          </p>
+          <p>Code licence: MIT. No cookies, no tracking, no data about you is stored.</p>
+          <ul className="footer-links">
+            <li>
+              <a href={REPO_URL} rel="noopener noreferrer">
+                Source code on GitHub
+              </a>
+            </li>
+            <li>
+              <a href={hrefFor('/sources')}>Sources</a>
+            </li>
+            <li>
+              <a href={hrefFor('/method')}>Method</a>
+            </li>
+            <li>
+              <a href={hrefFor('/limitations')}>Limitations</a>
+            </li>
+          </ul>
         </div>
       </footer>
     </>

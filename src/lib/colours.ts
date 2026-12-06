@@ -83,3 +83,20 @@ export function contrastRatio(a: string, b: string): number {
   const lb = relativeLuminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
+
+/**
+ * Styles for up to three sectors drawn on the same line chart (Over time page).
+ * They avoid the three country colours, and each has its own marker shape.
+ */
+export const SECTOR_SERIES_STYLES = [
+  { colour: '#7E22CE', marker: 'circle' },
+  { colour: '#0E7490', marker: 'square' },
+  { colour: '#A16207', marker: 'triangle' },
+] as const;
+
+/** Marker shape of each buying country on line charts (its colour is in PINNED_STYLES). */
+export const COUNTRY_MARKERS: Record<string, 'circle' | 'square' | 'triangle'> = {
+  FRA: 'circle',
+  NLD: 'square',
+  DEU: 'triangle',
+};

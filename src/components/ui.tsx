@@ -1,4 +1,5 @@
-import { Component, useId, type ErrorInfo, type ReactNode } from 'react';
+import { Component, useEffect, useId, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
+import { downloadCsv, toCsv, type CsvRow } from '../lib/csv';
 
 /** Labelled native <select>. */
 export function SelectField<T extends string | number>({
@@ -101,5 +102,61 @@ export function PageHeader({ title, intro }: { title: string; intro?: ReactNode 
       </h1>
       {intro && <div className="page-header__intro">{intro}</div>}
     </header>
+  );
+}
+
+/** "Download the data (CSV)": exports exactly the rows given, generated in the browser. */
+export function DownloadCsv({ fileName, rows }: { fileName: string; rows: CsvRow[] }) {
+  const hintId = useId();
+  return (
+    <div className="download">
+      <button type="button" className="button button--secondary" aria-describedby={hintId} onClick={() => downloadCsv(fileName, toCsv(rows))}>
+        Download the data (CSV)
+      </button>
+      <p id={hintId} className="muted download__hint">
+        {rows.length} {rows.length === 1 ? 'line' : 'lines'}, exact values (not rounded), made in your browser. File: {fileName}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Scrollable box for a data table. When the table is wider than the screen, a shadow
+ * appears on the side that can still scroll and a hint says so (baseline defect A8).
+ */
+export function TableWrap({ label, children }: { label: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState(false);
+  const hintId = useId();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setOverflow(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const table = el.querySelector('table');
+    if (table) ro.observe(table);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="table-box">
+      <div
+        ref={ref}
+        className={`table-wrap${overflow ? ' is-scrollable' : ''}`}
+        role="region"
+        aria-label={label}
+        aria-describedby={overflow ? hintId : undefined}
+        tabIndex={0}
+      >
+        {children}
+      </div>
+      {overflow && (
+        <p id={hintId} className="table-box__hint">
+          Scroll sideways to see every column.
+        </p>
+      )}
+    </div>
   );
 }

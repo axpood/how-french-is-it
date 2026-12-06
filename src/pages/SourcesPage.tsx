@@ -1,5 +1,7 @@
+import { Fragment } from 'react';
 import { useData } from '../components/DataContext';
 import { PageHeader } from '../components/ui';
+import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
 
 const ACCESSED = '5 December 2026';
 
@@ -7,6 +9,8 @@ interface SourceItem {
   title: string;
   url: string;
   note: string;
+  /** Access date when it differs from ACCESSED. */
+  accessed?: string;
 }
 
 const DATA_URL =
@@ -50,10 +54,21 @@ const SOURCES: SourceItem[] = [
   },
   {
     title: 'DGCCRF (Ministry of the Economy) — Le « Fabriqué en France », la garantie de l’origine des produits',
-    url: 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/le-fabrique-en-france-la-garantie-de-lorigine-des-produits',
-    note: 'Lists the types of origin rules (change of tariff heading, minimum value added, maximum share of non-originating materials).',
+    url: 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/le-fabrique-en-france-la-garantie-de-lorigine-des-produits',
+    note: 'Lists the main origin rules (change of customs tariff heading, minimum share of value added in France, maximum share of non-originating materials, specific processing for textiles).',
+    accessed: '6 December 2026',
   },
 ];
+
+/** Lets long addresses wrap after "/", "?", "&" and "=" instead of in the middle of a word. */
+function breakableUrl(url: string) {
+  return url.split(/(?<=[/?&=])/).map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      <wbr />
+    </Fragment>
+  ));
+}
 
 export function SourcesPage() {
   const { dataset } = useData();
@@ -63,7 +78,7 @@ export function SourcesPage() {
         title="Sources"
         intro={
           <p>
-            All pages were consulted on {ACCESSED}. The raw data was downloaded on {dataset.meta.downloadedOn}.
+            Pages were consulted on {ACCESSED} unless another date is given. The raw data was downloaded on {dataset.meta.downloadedOn}.
           </p>
         }
       />
@@ -73,20 +88,28 @@ export function SourcesPage() {
             <p className="source-list__title">{s.title}</p>
             <p className="source-list__url">
               <a href={s.url} rel="noopener noreferrer">
-                {s.url}
+                {breakableUrl(s.url)}
               </a>
             </p>
             <p className="small muted">
-              {s.note} Accessed {ACCESSED}.
+              {s.note} Accessed {s.accessed ?? ACCESSED}.
             </p>
           </li>
         ))}
       </ol>
       <section className="card prose" aria-labelledby="attr-title">
         <h2 id="attr-title">Attribution</h2>
+        <p>{OECD_ATTRIBUTION}</p>
         <p>
-          Source: OECD (2026), Trade in Value Added (TiVA) 2026 edition: Origin of value added in final demand. Shares, groupings and
-          sentences are calculated by this site from the OECD data; the OECD does not endorse this site.
+          Data licence: CC BY 4.0. Code licence: MIT (file LICENSE in the <a href={REPO_URL} rel="noopener noreferrer">project repository</a>).
+        </p>
+      </section>
+      <section className="card prose" aria-labelledby="rebuild-title">
+        <h2 id="rebuild-title">Rebuild the data yourself</h2>
+        <p>
+          The raw OECD and INSEE files are stored unchanged in the repository (folder <code>data/raw/</code>). After{' '}
+          <code>npm ci</code>, the command <code>npm run build:data</code> rebuilds <code>src/data/dataset.json</code> from them, and{' '}
+          <code>npm run check:data</code> checks that the published file matches the raw files exactly.
         </p>
       </section>
     </div>

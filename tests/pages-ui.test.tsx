@@ -46,7 +46,7 @@ describe('Time', () => {
   it('reads one year at a time with the year slider', async () => {
     renderAt('/time');
     const slider = screen.getByRole('slider', { name: 'Year' });
-    expect(slider).toHaveAttribute('aria-valuetext', `2022: ${formatPercent(api.getShare('FRA', 'C29', 2022))}`);
+    expect(slider).toHaveAttribute('aria-valuetext', `2022: Motor vehicles ${formatPercent(api.getShare('FRA', 'C29', 2022))}`);
     slider.focus();
     const { fireEvent } = await import('@testing-library/react');
     fireEvent.change(slider, { target: { value: '9' } });
@@ -64,6 +64,20 @@ describe('Compare', () => {
     await user.selectOptions(screen.getByLabelText('Sector'), 'F');
     const rows = api.compareCountries('F', 2022, ['FRA', 'NLD', 'DEU']);
     for (const r of rows) expect(screen.getByRole('table')).toHaveTextContent(`${r.name}${formatPercent(r.share)}`);
+  });
+});
+
+describe('Home', () => {
+  it('has a short lead, the two actions and one statistic computed from the data', () => {
+    renderAt('/');
+    const lead = document.querySelector('.hero__lead')!.textContent!;
+    expect(lead.trim().split(/\s+/).length).toBeLessThanOrEqual(12);
+    expect(screen.getByRole('link', { name: 'Start the quiz' })).toHaveAttribute('href', '#/quiz');
+    expect(screen.getByRole('link', { name: 'See the data' })).toBeInTheDocument();
+    const share = formatPercent(api.getShare('FRA', '_T', 2022));
+    expect(screen.getByText(share)).toBeInTheDocument();
+    expect(screen.getByText(/of the value of all goods and services bought in France in 2022 was added in France\./)).toBeInTheDocument();
+    expect(screen.getByText(/Source: OECD, Trade in Value Added \(TiVA\) database, TiVA 2026 edition/)).toBeInTheDocument();
   });
 });
 
@@ -120,10 +134,28 @@ describe('Navigation', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{Escape}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+  });
+
+  it('updates the document title on every route, including the not-found page', () => {
+    const expected: Record<string, string> = {
+      '/quiz': 'Quiz · How French Is It?',
+      '/overview': 'Overview · How French Is It?',
+      '/findings': 'Findings · How French Is It?',
+      '/time': 'Over time · How French Is It?',
+      '/nowhere': 'Page not found · How French Is It?',
+    };
+    for (const [path, title] of Object.entries(expected)) {
+      const { unmount } = renderAt(path);
+      expect(document.title, path).toBe(title);
+      unmount();
+    }
   });
 
   it('every page has exactly one h1 and a logical heading order', () => {
-    for (const path of ['/', '/quiz', '/explorer', '/time', '/compare', '/method', '/limitations', '/sources']) {
+    for (const path of ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources']) {
       const { unmount } = renderAt(path);
       expect(screen.getAllByRole('heading', { level: 1 }), path).toHaveLength(1);
       const levels = screen.getAllByRole('heading').map((h) => Number(h.tagName.slice(1)));
@@ -134,7 +166,7 @@ describe('Navigation', () => {
 });
 
 describe('Accessibility (axe-core in jsdom; colour contrast is checked in the real browser)', () => {
-  it.each(['/', '/quiz', '/explorer', '/time', '/compare', '/method', '/limitations', '/sources'])('%s has no serious or critical violation', async (path) => {
+  it.each(['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources'])('%s has no serious or critical violation', async (path) => {
     renderAt(path);
     const violations = await axeViolations();
     const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
@@ -144,14 +176,39 @@ describe('Accessibility (axe-core in jsdom; colour contrast is checked in the re
   it('the revealed quiz answer and the score screen have no serious or critical violation', async () => {
     const user = userEvent.setup();
     renderAt('/quiz');
-    await user.click(screen.getByRole('button', { name: 'Reveal' }));
     let violations = await axeViolations();
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+    const chooseAndReveal = async () => {
+      screen.getByRole('slider', { name: 'Your guess' }).focus();
+      await user.keyboard('{End}');
+      await user.click(screen.getByRole('button', { name: 'Reveal' }));
+    };
+    await chooseAndReveal();
+    violations = await axeViolations();
+    expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
     for (let i = 0; i < 8; i += 1) {
-      if (i > 0) await user.click(screen.getByRole('button', { name: 'Reveal' }));
+      if (i > 0) await chooseAndReveal();
       await user.click(screen.getByRole('button', { name: i === 7 ? 'See my score' : 'Next question' }));
     }
     violations = await axeViolations();
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+  });
+});
+
+describe('Meta description per route', () => {
+  it('sets a different description for each page, with no figure in it', () => {
+    const meta = document.createElement('meta');
+    meta.name = 'description';
+    document.head.appendChild(meta);
+    const seen = new Set<string>();
+    for (const path of ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources']) {
+      const { unmount } = renderAt(path);
+      expect(meta.content.length, path).toBeGreaterThan(40);
+      expect(meta.content, path).not.toMatch(/\d+(\.\d+)?%/);
+      seen.add(meta.content);
+      unmount();
+    }
+    expect(seen.size).toBe(10);
+    meta.remove();
   });
 });

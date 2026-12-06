@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import datasetJson from '../src/data/dataset.json';
 import type { Dataset } from '../src/lib/types';
 import { compareSentence, quizExplanation, timeSentence } from '../src/lib/text';
-import { buildOriginStyles, contrastRatio, PARTNER_PALETTE, PINNED_STYLES } from '../src/lib/colours';
+import { buildOriginStyles, contrastRatio, PARTNER_PALETTE, PINNED_STYLES, SECTOR_SERIES_STYLES } from '../src/lib/colours';
 import { formatPercent, formatPoints, joinList } from '../src/lib/format';
 import { QUIZ_SECTORS, QUIZ_YEAR } from '../src/lib/quiz';
 
@@ -25,7 +25,7 @@ describe('generated sentences use dataset values only', () => {
 
   it('compare sentence names the highest and lowest country', () => {
     expect(compareSentence(ds, 'C29', 2022, ['FRA', 'NLD', 'DEU'])).toBe(
-      'Of the value of motor vehicles bought in each country in 2022, the share added at home was highest in Germany (52.9%) and lowest in the Netherlands (17.1%). France: 23.8%.',
+      'Of the value of motor vehicles bought in each country in 2022, the share added in the same country was highest in Germany (52.9%) and lowest in the Netherlands (17.1%). France: 23.8%.',
     );
   });
 
@@ -67,6 +67,14 @@ describe('country colours', () => {
       expect(contrastRatio(f, '#FFFFFF'), f).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(f, '#F7F8FC'), f).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it('sector line colours contrast ≥ 3:1 with white and differ from the country colours', () => {
+    for (const s of SECTOR_SERIES_STYLES) {
+      expect(contrastRatio(s.colour, '#FFFFFF'), s.colour).toBeGreaterThanOrEqual(3);
+      expect(Object.values(PINNED_STYLES).map((p) => p.fill)).not.toContain(s.colour);
+    }
+    expect(new Set(SECTOR_SERIES_STYLES.map((s) => s.marker)).size).toBe(3);
   });
 
   it('design tokens meet WCAG AA for text', () => {

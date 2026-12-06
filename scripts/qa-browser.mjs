@@ -4,10 +4,13 @@
  *
  *  - serves dist/ with `vite preview`
  *  - opens every page in headless Chrome at 320, 768 and 1280 px
- *  - runs axe-core (WCAG 2.0/2.1/2.2 A and AA rules, colour contrast included)
- *  - checks for horizontal overflow, console errors and failed network requests
- *  - plays the quiz with the keyboard only
- *  - saves screenshots to docs/screenshots/
+ *  - runs axe-core (WCAG 2.0/2.1/2.2 A and AA rules + best practices)
+ *  - checks horizontal overflow, console errors, requests to other sites,
+ *    text under 16 px, touch targets under 44 px, focus rings under 3 px,
+ *    cut table captions, "undefined" / "NaN" in the text
+ *  - checks hover, focus, active and disabled states at 320 px
+ *  - plays the quiz with the keyboard only and checks the mobile menu
+ *  - saves screenshots to docs/screenshots/ (320, 375, 768 and 1280 px)
  *
  * Environment: CHROME_PATH (default /usr/bin/google-chrome).
  */
@@ -22,8 +25,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4173;
 const BASE = `http://localhost:${PORT}/how-french-is-it/`;
 const SHOTS = resolve(ROOT, 'docs/screenshots');
-const ROUTES = ['/', '/quiz', '/explorer', '/time', '/compare', '/method', '/limitations', '/sources'];
+const ROUTES = ['/', '/quiz', '/findings', '/explorer', '/overview', '/time', '/compare', '/method', '/limitations', '/sources', '/not-a-page'];
 const WIDTHS = [320, 768, 1280];
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 mkdirSync(SHOTS, { recursive: true });
 
@@ -41,13 +45,67 @@ function startServer() {
   });
 }
 
-const report = { axe: [], overflow: [], console: [], network: [], keyboard: [], checks: [] };
+const report = { axe: [], layout: [], console: [], network: [], keyboard: [], states: [], checks: [] };
+const nameOf = (route) => (route === '/' ? 'home' : route.slice(1));
+
+/** Layout checks run inside the page. */
+function pageChecks() {
+  const vis = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !el.closest('.sr-only');
+  };
+  const desc = (el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 40)}"`;
+  const overflowX = document.documentElement.scrollWidth - window.innerWidth;
+  const smallText = [...document.querySelectorAll('body *')]
+    .filter((el) => vis(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(el).fontSize) < 16)
+    .map((el) => `${desc(el)} ${getComputedStyle(el).fontSize}`);
+  const interactive = [...document.querySelectorAll('a[href], button, input, select, textarea, [role="slider"], [tabindex]:not([tabindex="-1"])')].filter(vis);
+  const smallTargets = interactive
+    .map((el) => ({ el: desc(el), w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) }))
+    .filter((x) => x.h < 44 || x.w < 24);
+  const cutCaptions = [...document.querySelectorAll('.table-wrap')]
+    .filter(vis)
+    .map((wrap) => {
+      const cap = wrap.querySelector('caption');
+      if (!cap) return null;
+      const w = wrap.getBoundingClientRect();
+      const c = cap.getBoundingClientRect();
+      return c.right > w.right + 1 ? `${desc(cap)} (${Math.round(c.right - w.right)} px past the box)` : null;
+    })
+    .filter(Boolean);
+  const scrollableWithoutHint = [...document.querySelectorAll('.table-wrap')]
+    .filter((w) => vis(w) && w.scrollWidth > w.clientWidth + 1 && !w.nextElementSibling?.classList.contains('table-box__hint'))
+    .map(desc);
+  const focusRing = [];
+  for (const el of interactive) {
+    el.focus({ preventScroll: true });
+    if (document.activeElement !== el) continue;
+    const s = getComputedStyle(el);
+    const ow = s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) || 0 : 0;
+    if (ow < 3) focusRing.push(`${desc(el)} outline ${ow}px`);
+  }
+  document.activeElement?.blur?.();
+  const headings = [...document.querySelectorAll('h1,h2,h3,h4')].filter(vis).map((h) => +h.tagName[1]);
+  return {
+    title: document.title,
+    h1: document.querySelectorAll('h1').length,
+    headingSkips: headings.filter((l, i) => i > 0 && l > headings[i - 1] + 1).length,
+    overflowX,
+    smallText: [...new Set(smallText)],
+    smallTargets,
+    cutCaptions,
+    scrollableWithoutHint,
+    focusRing: [...new Set(focusRing)],
+    undefinedOrNaN: /\bundefined\b|\bNaN\b/.test(document.body.innerText),
+  };
+}
 
 async function main() {
   const server = await startServer();
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   try {
-    for (const width of WIDTHS) {
+    for (const width of [...WIDTHS, 375]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
       const page = await context.newPage();
       page.on('console', (m) => {
@@ -55,7 +113,6 @@ async function main() {
       });
       page.on('pageerror', (e) => report.console.push({ width, type: 'pageerror', text: e.message }));
       page.on('requestfailed', (r) => {
-        // ERR_ABORTED = the request was cancelled because the test navigated away (not a failure).
         if (r.failure()?.errorText !== 'net::ERR_ABORTED') report.network.push({ width, url: r.url(), error: r.failure()?.errorText });
       });
       page.on('request', (r) => {
@@ -65,63 +122,93 @@ async function main() {
       for (const route of ROUTES) {
         await page.goto(`${BASE}#${route}`, { waitUntil: 'networkidle' });
         await page.waitForSelector('#page-title');
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        if (overflow > 0) report.overflow.push({ width, route, overflow });
-        const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+        await page.waitForTimeout(150);
+        if (width === 375) {
+          // 375 px is only used for README screenshots.
+          if (['/', '/quiz', '/overview', '/findings'].includes(route)) await page.screenshot({ path: resolve(SHOTS, `${nameOf(route)}-375.png`), fullPage: false });
+          continue;
+        }
+        const checks = await page.evaluate(pageChecks);
+        report.layout.push({ width, route, ...checks });
+        const axe = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
         for (const v of axe.violations) {
           report.axe.push({ width, route, id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help, targets: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) });
         }
-        const name = route === '/' ? 'home' : route.slice(1);
         await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({ path: resolve(SHOTS, `${name}-${width}.png`), fullPage: true });
+        await page.screenshot({ path: resolve(SHOTS, `${nameOf(route)}-${width}.png`), fullPage: true });
+      }
+      if (width === 375) {
+        await context.close();
+        continue;
       }
 
-      // Quiz states for screenshots (mouse-free: keyboard only).
+      // Quiz, keyboard only.
       await page.goto(`${BASE}#/quiz`, { waitUntil: 'networkidle' });
-      await page.focus('input[type="range"]');
+      const slider = page.locator('[role="slider"]');
+      const initial = await slider.getAttribute('aria-valuetext');
+      const revealDisabled = await page.getByRole('button', { name: 'Reveal' }).getAttribute('aria-disabled');
+      report.keyboard.push({ width, check: 'slider starts with no value and Reveal is disabled', ok: initial === 'No value chosen yet' && revealDisabled === 'true', value: `${initial} / aria-disabled=${revealDisabled}` });
+      await slider.focus();
+      await page.keyboard.press('End');
       for (let i = 0; i < 25; i += 1) await page.keyboard.press('ArrowLeft');
-      const valueAfterKeys = await page.$eval('input[type="range"]', (el) => el.value);
-      report.keyboard.push({ width, check: 'slider moves by 1 per arrow key (50 − 25 = 25)', ok: valueAfterKeys === '25', value: valueAfterKeys });
+      const afterKeys = await slider.getAttribute('aria-valuetext');
+      report.keyboard.push({ width, check: 'End then 25 × ArrowLeft gives 75%', ok: afterKeys === '75%', value: afterKeys });
       await page.keyboard.press('Tab');
-      const focusedText = await page.evaluate(() => document.activeElement?.textContent);
-      report.keyboard.push({ width, check: 'Tab from slider reaches the Reveal button', ok: focusedText === 'Reveal', value: focusedText });
+      const onReveal = await page.evaluate(() => document.activeElement?.textContent);
+      report.keyboard.push({ width, check: 'Tab from the slider reaches Reveal', ok: onReveal === 'Reveal', value: onReveal });
       await page.keyboard.press('Enter');
       await page.waitForSelector('#result-title');
       const focusAfterReveal = await page.evaluate(() => document.activeElement?.id);
       report.keyboard.push({ width, check: 'focus moves to the result after Reveal', ok: focusAfterReveal === 'result-title', value: focusAfterReveal });
+      await page.keyboard.press('Tab');
+      const onNext = await page.evaluate(() => document.activeElement?.textContent);
+      report.keyboard.push({ width, check: 'next Tab reaches "Next question"', ok: onNext === 'Next question', value: onNext });
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: resolve(SHOTS, `quiz-revealed-${width}.png`), fullPage: true });
-      const axeRevealed = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      const axeRevealed = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
       for (const v of axeRevealed.violations) report.axe.push({ width, route: '/quiz (revealed)', id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help });
-
-      for (let q = 0; q < 8; q += 1) {
-        if (q > 0) {
-          await page.focus('input[type="range"]');
-          await page.keyboard.press('Tab');
-          await page.keyboard.press('Enter');
-          await page.waitForSelector('#result-title');
-        }
-        // Tab to the "Next question" / "See my score" button.
-        let label = '';
-        for (let t = 0; t < 30 && !/Next question|See my score/.test(label); t += 1) {
-          await page.keyboard.press('Tab');
-          label = (await page.evaluate(() => document.activeElement?.textContent)) ?? '';
-        }
+      await page.keyboard.press('Enter');
+      for (let q = 1; q < 8; q += 1) {
+        await page.waitForSelector('#question-title:focus');
+        await page.locator('[role="slider"]').focus();
+        await page.keyboard.press('Home');
+        for (let i = 0; i < q * 3; i += 1) await page.keyboard.press('PageUp');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('#result-title:focus');
+        await page.keyboard.press('Tab');
         await page.keyboard.press('Enter');
       }
       await page.waitForSelector('#score-title');
       const focusOnScore = await page.evaluate(() => document.activeElement?.id);
-      report.keyboard.push({ width, check: 'quiz completed with the keyboard; focus on the score', ok: focusOnScore === 'score-title', value: focusOnScore });
+      const recapRows = await page.locator('table tbody tr').count();
+      report.keyboard.push({ width, check: 'quiz completed with the keyboard; focus on the score; 8-row recap', ok: focusOnScore === 'score-title' && recapRows === 8, value: `${focusOnScore}, ${recapRows} rows` });
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: resolve(SHOTS, `quiz-score-${width}.png`), fullPage: true });
-      const axeScore = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      const axeScore = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
       for (const v of axeScore.violations) report.axe.push({ width, route: '/quiz (score)', id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help });
+      await page.getByRole('button', { name: 'Play again' }).click();
+      const afterReplay = await page.evaluate(() => ({ id: document.activeElement?.id, value: document.querySelector('[role="slider"]')?.getAttribute('aria-valuetext') }));
+      report.keyboard.push({ width, check: 'Play again resets the slider and moves focus to question 1', ok: afterReplay.id === 'question-title' && afterReplay.value === 'No value chosen yet', value: JSON.stringify(afterReplay) });
 
-      // Projection year notice in the Explorer.
-      await page.goto(`${BASE}#/explorer`, { waitUntil: 'networkidle' });
-      await page.selectOption('select >> nth=2', '2024');
-      const notice = await page.locator('.notice--warning').count();
-      report.checks.push({ width, check: 'Explorer shows the extrapolation notice for 2024', ok: notice === 1 });
+      // Pointer on the quiz slider (mouse; touch uses the same pointer events).
+      const box = await page.locator('[role="slider"]').boundingBox();
+      await page.mouse.click(box.x + box.width * 0.4, box.y + box.height / 2);
+      const pointerValue = await page.locator('[role="slider"]').getAttribute('aria-valuetext');
+      report.checks.push({ width, check: 'a click at 40% of the bar chooses about 40%', ok: /^(39|40|41)%$/.test(pointerValue), value: pointerValue });
+
+      // Mobile menu and Escape.
+      if (width < 1120) {
+        await page.goto(`${BASE}#/`, { waitUntil: 'networkidle' });
+        const toggle = page.getByRole('button', { name: 'Menu' });
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        const open = await toggle.getAttribute('aria-expanded');
+        await page.keyboard.press('Escape');
+        const closed = await toggle.getAttribute('aria-expanded');
+        const focusBack = await page.evaluate(() => document.activeElement?.textContent);
+        report.keyboard.push({ width, check: 'Menu opens with Enter, Escape closes it and focus returns to Menu', ok: open === 'true' && closed === 'false' && focusBack === 'Menu', value: `${open} -> ${closed}, focus ${focusBack}` });
+      }
 
       // Skip link.
       await page.goto(`${BASE}#/method`, { waitUntil: 'networkidle' });
@@ -132,8 +219,56 @@ async function main() {
       const afterSkip = await page.evaluate(() => document.activeElement?.id);
       report.keyboard.push({ width, check: 'first Tab reaches "Skip to content" and Enter moves focus to main', ok: skip === 'Skip to content' && afterSkip === 'main', value: `${skip} -> ${afterSkip}` });
 
+      // Extrapolation notice and Overview link to the Explorer.
+      await page.goto(`${BASE}#/explorer`, { waitUntil: 'networkidle' });
+      await page.getByLabel('Year').selectOption('2024');
+      report.checks.push({ width, check: 'Explorer shows the extrapolation notice for 2024', ok: (await page.locator('.notice--warning').count()) === 1 });
+      await page.goto(`${BASE}#/overview`, { waitUntil: 'networkidle' });
+      await page.locator('.ranking__link').first().click();
+      await page.waitForSelector('.big-figure__value');
+      report.checks.push({ width, check: 'a bar on Overview opens the Explorer with the same settings', ok: /#\/explorer\?country=FRA&sector=\w+&year=2022/.test(page.url()), value: page.url().split('#')[1] });
+
+      // Interaction states at 320 px: hover, focus, active, disabled.
+      if (width === 320) {
+        await page.goto(`${BASE}#/`, { waitUntil: 'networkidle' });
+        const primary = page.getByRole('link', { name: 'Start the quiz' });
+        const bg = () => primary.evaluate((el) => getComputedStyle(el).backgroundColor);
+        const rest = await bg();
+        await primary.hover();
+        await page.waitForTimeout(50);
+        const hover = await bg();
+        await page.mouse.down();
+        await page.waitForTimeout(50);
+        const active = await bg();
+        await page.mouse.up();
+        await page.mouse.move(0, 0);
+        report.states.push({ check: 'primary button: rest, hover and active colours differ', ok: rest !== hover && hover !== active, value: `${rest} / ${hover} / ${active}` });
+        // The mouse press above followed the link; come back to the home page for the focus check.
+        await page.goto(`${BASE}#/`, { waitUntil: 'networkidle' });
+        await page.reload({ waitUntil: 'networkidle' });
+        let focusInfo = '';
+        for (let i = 0; i < 12 && focusInfo.indexOf('Start the quiz') !== 0; i += 1) {
+          await page.keyboard.press('Tab');
+          focusInfo = await page.evaluate(() => `${document.activeElement?.textContent} ${getComputedStyle(document.activeElement).outlineWidth} ${getComputedStyle(document.activeElement).outlineStyle}`);
+        }
+        report.states.push({ check: 'keyboard focus on the primary button shows a 3 px ring', ok: /3px solid$/.test(focusInfo), value: focusInfo });
+        await page.goto(`${BASE}#/quiz`, { waitUntil: 'networkidle' });
+        const disabled = await page.getByRole('button', { name: 'Reveal' }).evaluate((el) => ({ aria: el.getAttribute('aria-disabled'), bg: getComputedStyle(el).backgroundColor, cursor: getComputedStyle(el).cursor, h: el.getBoundingClientRect().height }));
+        report.states.push({ check: 'disabled Reveal: aria-disabled, grey, not-allowed cursor, ≥ 44 px', ok: disabled.aria === 'true' && disabled.cursor === 'not-allowed' && disabled.h >= 44, value: JSON.stringify(disabled) });
+        const motion = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--speed').trim());
+        const ms = motion.endsWith('ms') ? parseFloat(motion) : parseFloat(motion) * 1000;
+        report.states.push({ check: 'transition speed token between 150 and 300 ms', ok: ms >= 150 && ms <= 300, value: `${motion} = ${ms} ms` });
+      }
       await context.close();
     }
+
+    // Reduced motion: animations off.
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}#/quiz`, { waitUntil: 'networkidle' });
+    const dur = await p.locator('.button').first().evaluate((el) => getComputedStyle(el).transitionDuration);
+    report.states.push({ check: 'prefers-reduced-motion turns transitions off', ok: dur.split(',').every((d) => parseFloat(d) === 0), value: dur });
+    await ctx.close();
   } finally {
     await browser.close();
     try {
@@ -145,21 +280,20 @@ async function main() {
 
   writeFileSync(resolve(ROOT, 'docs/qa-browser-report.json'), `${JSON.stringify(report, null, 2)}\n`);
   const serious = report.axe.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  const keyboardFails = report.keyboard.filter((k) => !k.ok);
-  const checkFails = report.checks.filter((k) => !k.ok);
+  const layoutIssues = report.layout.filter(
+    (l) => l.overflowX > 0 || l.smallText.length || l.smallTargets.length || l.cutCaptions.length || l.scrollableWithoutHint.length || l.focusRing.length || l.undefinedOrNaN || l.h1 !== 1 || l.headingSkips,
+  );
+  const fails = [...report.keyboard, ...report.checks, ...report.states].filter((k) => !k.ok);
   console.log(`axe violations: ${report.axe.length} (serious or critical: ${serious.length})`);
-  for (const v of report.axe) console.log(`  [${v.impact}] ${v.id} @ ${v.route} ${v.width}px – ${v.help} (${v.nodes} nodes) ${v.targets ? v.targets.join(' | ') : ''}`);
-  console.log(`horizontal overflow: ${report.overflow.length}`, report.overflow);
-  console.log(`console errors/warnings: ${report.console.length}`, report.console.slice(0, 5));
-  console.log(`external or failed requests: ${report.network.length}`, report.network.slice(0, 5));
-  console.log(`keyboard checks: ${report.keyboard.length - keyboardFails.length}/${report.keyboard.length} passed`);
-  for (const k of keyboardFails) console.log('  FAIL', k);
-  console.log(`other checks: ${report.checks.length - checkFails.length}/${report.checks.length} passed`);
-  console.log(`screenshots: ${SHOTS}`);
-  if (serious.length || keyboardFails.length || checkFails.length || report.overflow.length || report.console.length) process.exitCode = 1;
+  console.log(`pages × widths checked: ${report.layout.length}; with a layout issue: ${layoutIssues.length}`);
+  for (const l of layoutIssues) console.log('  ', l.width, l.route, JSON.stringify({ overflowX: l.overflowX, smallText: l.smallText.slice(0, 3), smallTargets: l.smallTargets.slice(0, 3), cutCaptions: l.cutCaptions, noHint: l.scrollableWithoutHint, focusRing: l.focusRing.slice(0, 3), h1: l.h1, skips: l.headingSkips }));
+  console.log(`console errors or warnings: ${report.console.length}; network problems: ${report.network.length}`);
+  for (const k of [...report.keyboard, ...report.checks, ...report.states]) console.log(`${k.ok ? 'PASS' : 'FAIL'} ${k.width ?? ''} ${k.check} (${k.value ?? ''})`);
+  console.log(`checks: ${[...report.keyboard, ...report.checks, ...report.states].length - fails.length}/${[...report.keyboard, ...report.checks, ...report.states].length} passed`);
+  if (serious.length || fails.length || report.console.length || report.network.length || layoutIssues.length) process.exitCode = 1;
 }
 
 main().catch((e) => {
   console.error(e);
-  process.exit(1);
+  process.exitCode = 1;
 });
