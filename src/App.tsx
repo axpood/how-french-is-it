@@ -1,5 +1,5 @@
 import { Layout } from './components/Layout';
-import { useHashRoute } from './components/router';
+import { useRoute } from './components/router';
 import { ErrorBoundary } from './components/ui';
 import { HomePage } from './pages/HomePage';
 import { QuizPage } from './pages/QuizPage';
@@ -26,13 +26,14 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   '/sources': SourcesPage,
 };
 
-export function App() {
-  const path = useHashRoute();
+/** `initialPath` is given when the page is rendered at build time (no address bar on the server). */
+export function App({ initialPath }: { initialPath?: string } = {}) {
+  const { path, visit } = useRoute(initialPath);
   const Page = PAGES[path] ?? NotFoundPage;
   return (
     <Layout path={path}>
-      <ErrorBoundary resetKey={path}>
-        <Page key={path} />
+      <ErrorBoundary resetKey={`${path}#${visit}`}>
+        <Page key={`${path}#${visit}`} />
       </ErrorBoundary>
     </Layout>
   );

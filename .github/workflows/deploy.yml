@@ -18,8 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Absolute URL of the site, used for sitemap.xml, robots.txt, canonical and Open Graph tags.
+      # Absolute URL of the site, used for sitemap.xml, canonical, Open Graph and JSON-LD.
       SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      # Optional: Google Search Console code for verification by meta tag (repository variable,
+      # Settings > Secrets and variables > Actions > Variables). Empty = no tag. See docs/SEO_GUIDE.md.
+      GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4

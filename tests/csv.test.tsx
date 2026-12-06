@@ -181,7 +181,7 @@ describe('Footer and Sources', () => {
     renderAt('/');
     const footer = screen.getByRole('contentinfo');
     expect(within(footer).getByRole('link', { name: 'Source code on GitHub' })).toHaveAttribute('href', 'https://github.com/axpood/how-french-is-it');
-    expect(within(footer).getByRole('link', { name: 'Sources' })).toHaveAttribute('href', '#/sources');
+    expect(within(footer).getByRole('link', { name: 'Sources' })).toHaveAttribute('href', '/how-french-is-it/sources/');
     expect(footer).toHaveTextContent('Code licence: MIT');
     expect(footer).toHaveTextContent('CC BY 4.0');
     expect(footer).toHaveTextContent('Source: OECD (2026), Trade in Value Added (TiVA) 2026 edition');

@@ -1,5 +1,6 @@
 import { Component, useEffect, useId, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
 import { downloadCsv, toCsv, type CsvRow } from '../lib/csv';
+import { hrefFor } from './router';
 
 /** Labelled native <select>. */
 export function SelectField<T extends string | number>({
@@ -66,7 +67,7 @@ export function DataErrorMessage({ error }: { error: unknown }) {
       <p className="notice__title">This view cannot be shown</p>
       <p>The data it needs is missing from the dataset: {message}</p>
       <p>
-        No figure has been estimated or filled in to replace it. <a href="#/sources">See the data sources</a>.
+        No figure has been estimated or filled in to replace it. <a href={hrefFor('/sources')}>See the data sources</a>.
       </p>
     </div>
   );

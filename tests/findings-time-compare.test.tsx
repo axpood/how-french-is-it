@@ -6,7 +6,7 @@ import { defaultDataset } from '../src/components/DataContext';
 import { createDataApi } from '../src/lib/data';
 import { formatNumber1, formatPercent } from '../src/lib/format';
 import { computeFindings, findingText, latestPublishedYear } from '../src/lib/findings';
-import { hashParams } from '../src/components/router';
+import { queryParams } from '../src/components/router';
 import type { Dataset } from '../src/lib/types';
 
 const api = createDataApi(defaultDataset);
@@ -84,13 +84,13 @@ describe('Findings page', () => {
       expect(item).toHaveTextContent('2022');
       expect(within(item).getByRole('img')).toBeInTheDocument();
       expect(item).toHaveTextContent('This describes a whole sector, not a product or a brand.');
-      expect(within(item).getByRole('link', { name: 'Limitations' })).toHaveAttribute('href', '#/limitations');
+      expect(within(item).getByRole('link', { name: 'Limitations' })).toHaveAttribute('href', '/how-french-is-it/limitations/');
       expect(item.textContent).not.toMatch(/undefined|NaN/);
     });
     const [fall, highest, gap] = findings;
-    expect(within(items[0]).getByRole('link', { name: /over time/ }).getAttribute('href')).toBe(`#/time?country=FRA&sectors=${fall.sectorId}&year=2022`);
-    expect(hashParams(within(items[1]).getByRole('link', { name: /Explorer/ }).getAttribute('href')!).get('sector')).toBe(highest.sectorId);
-    expect(within(items[2]).getByRole('link', { name: /Compare/ }).getAttribute('href')).toBe(`#/compare?sector=${gap.sectorId}&year=2022`);
+    expect(within(items[0]).getByRole('link', { name: /over time/ }).getAttribute('href')).toBe(`/how-french-is-it/time/?country=FRA&sectors=${fall.sectorId}&year=2022`);
+    expect(queryParams(within(items[1]).getByRole('link', { name: /Explorer/ }).getAttribute('href')!).get('sector')).toBe(highest.sectorId);
+    expect(within(items[2]).getByRole('link', { name: /Compare/ }).getAttribute('href')).toBe(`/how-french-is-it/compare/?sector=${gap.sectorId}&year=2022`);
     expect(items[2]).toHaveTextContent(`${formatNumber1(gap.gap)} points`);
   });
 

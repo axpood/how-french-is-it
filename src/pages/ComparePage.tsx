@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { useData } from '../components/DataContext';
 import { HBarChart } from '../components/HBarChart';
 import { LineLegend, MultiLineChart, type LineSeries } from '../components/MultiLineChart';
-import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
+import { queryParams, hrefFor, replaceQuery } from '../components/router';
 import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField, TableWrap } from '../components/ui';
 import { csvFileName, domesticRows } from '../lib/csv';
 import { COUNTRY_MARKERS } from '../lib/colours';
@@ -15,7 +15,7 @@ export function ComparePage() {
   const { api, dataset, styles } = useData();
   // Settings can come from the address (links from the Findings page); invalid values are ignored.
   const [initial] = useState(() => {
-    const p = hashParams();
+    const p = queryParams();
     const s = p.get('sector') ?? '';
     const y = Number(p.get('year'));
     return {
@@ -29,7 +29,7 @@ export function ComparePage() {
   const panelId = useId();
 
   useEffect(() => {
-    replaceHashQuery('/compare', { sector: sectorId, year: String(year) });
+    replaceQuery('/compare', { sector: sectorId, year: String(year) });
   }, [sectorId, year]);
 
   let content;

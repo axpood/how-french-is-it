@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { useData } from '../components/DataContext';
 import { LineLegend, MultiLineChart, type LineSeries } from '../components/MultiLineChart';
-import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
+import { queryParams, hrefFor, replaceQuery } from '../components/router';
 import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField, TableWrap } from '../components/ui';
 import { csvFileName, domesticRows } from '../lib/csv';
 import { CONSUMERS } from '../components/options';
@@ -21,7 +21,7 @@ export function TimePage() {
 
   // Settings can come from the address (links from the Findings page); invalid values are ignored.
   const [initial] = useState(() => {
-    const p = hashParams();
+    const p = queryParams();
     const c = p.get('country') ?? '';
     const fromUrl = (p.get('sectors') ?? '').split(',').filter((id, i, all) => sectorIds.includes(id) && all.indexOf(id) === i);
     const y = Number(p.get('year'));
@@ -42,7 +42,7 @@ export function TimePage() {
   const chosen = slots.filter((s) => s !== NONE);
 
   useEffect(() => {
-    replaceHashQuery('/time', { country, sectors: chosen.join(','), year: String(year) });
+    replaceQuery('/time', { country, sectors: chosen.join(','), year: String(year) });
   }, [country, chosen.join(','), year]);
 
   const setSlot = (i: number, value: string) => {

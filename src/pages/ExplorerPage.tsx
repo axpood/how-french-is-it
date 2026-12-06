@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useData } from '../components/DataContext';
 import { OriginTable } from '../components/OriginTable';
 import { StackedBar } from '../components/StackedBar';
-import { hashParams, hrefFor, replaceHashQuery } from '../components/router';
+import { queryParams, hrefFor, replaceQuery } from '../components/router';
 import { DataErrorMessage, DownloadCsv, Notice, PageHeader, SelectField } from '../components/ui';
 import { csvFileName, originRows } from '../lib/csv';
 import { formatPercent } from '../lib/format';
@@ -14,7 +14,7 @@ export function ExplorerPage() {
   const { api, dataset, styles } = useData();
   // Settings can come from the address (links from the Overview page and the quiz); invalid values fall back to the defaults.
   const [initial] = useState(() => {
-    const p = hashParams();
+    const p = queryParams();
     const c = p.get('country') ?? '';
     const s = p.get('sector') ?? '';
     const y = Number(p.get('year'));
@@ -29,7 +29,7 @@ export function ExplorerPage() {
   const [year, setYear] = useState<number>(initial.year);
 
   useEffect(() => {
-    replaceHashQuery('/explorer', { country, sector: sectorId, year: String(year) });
+    replaceQuery('/explorer', { country, sector: sectorId, year: String(year) });
   }, [country, sectorId, year]);
 
   let content;

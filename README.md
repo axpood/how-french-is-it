@@ -107,11 +107,11 @@ Pages accessed on 5 December 2026 (the DGCCRF page on 6 December 2026). The full
 - Shares are in **current prices**, so price changes move them.
 - TiVA is a **model** (input-output tables), not a count of products.
 - The site describes; it does not explain causes or recommend anything.
-- Hash routing (`#/quiz`): only the home page is sure to be crawled by search engines.
+- Each page has its own address (`…/how-french-is-it/quiz/`) and is pre-rendered at build time, so its text is in the HTML; settings chosen on Explorer, Over time and Compare go into the query (`?country=…`) and do not create separate pages. See [`docs/SEO_GUIDE.md`](docs/SEO_GUIDE.md).
 
 ## Quality checks
 
-Results of the last run are in [`docs/IMPROVEMENTS_RESULTS.md`](docs/IMPROVEMENTS_RESULTS.md), with the raw outputs in `docs/qa-browser-report.json` and `docs/lighthouse-report.json`. The state before the redesign is in [`docs/IMPROVEMENTS_BASELINE.md`](docs/IMPROVEMENTS_BASELINE.md). Lighthouse runs on a local production preview, so its performance score does not include real network latency.
+Results of the last run are in [`docs/IMPROVEMENTS_RESULTS.md`](docs/IMPROVEMENTS_RESULTS.md), with the raw outputs in `docs/qa-browser-report.json` and `docs/lighthouse-report.json`. The state before the redesign is in [`docs/IMPROVEMENTS_BASELINE.md`](docs/IMPROVEMENTS_BASELINE.md). Lighthouse runs on a local production preview, so its performance score does not include real network latency. SEO checks (real addresses, pre-rendering, tags, sitemap) are in [`docs/SEO_RESULTS.md`](docs/SEO_RESULTS.md); run them with `npm run build && npm run check:seo`.
 
 ## AI assistance
 
@@ -130,7 +130,7 @@ Honest assumptions, and checks that could not be completed:
 7. **Browsers and devices.** Tested in headless Chrome only, with small screens simulated. Firefox, Safari and real phones were not tested; touch was tested with simulated pointer events.
 8. **Clipboard.** “Copy my result” was tested with a simulated clipboard and with the fallback field, not on a real phone.
 9. **Live site.** axe and Lighthouse run on a local production preview; the public address is checked by opening the pages, not with these tools.
-10. **Search engines.** Indexing by Google is never guaranteed, and with hash routing the sub-pages may not be indexed separately.
+10. **Search engines.** Every page answers 200 with its content, title, description and canonical in the HTML, and is listed in `sitemap.xml`. Whether and when Google indexes them, and how it ranks them, cannot be checked from here and is never guaranteed.
 11. **Two sentences on protected pages.** The Method page says the 1 to 3 point gap with INSEE comes from the different tables and balancing methods; the Limitations page says a price jump of imported inputs raises the foreign share. These texts were left unchanged on purpose; they are explanations, not figures from a source.
 12. **Dev-tool advisories.** `npm audit` reports moderate advisories in dependencies of `exceljs`, a development-only tool used to read the INSEE file at build time. It is not shipped to visitors (`npm audit --omit=dev`: 0 vulnerabilities).
 

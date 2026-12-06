@@ -2,7 +2,7 @@
 /**
  * Browser QA on the production build (run `npm run build` first).
  *
- *  - serves dist/ with `vite preview`
+ *  - serves dist/ like GitHub Pages (scripts/static-server.mjs: real addresses, real 404)
  *  - opens every page in headless Chrome at 320, 768 and 1280 px
  *  - runs axe-core (WCAG 2.0/2.1/2.2 A and AA rules + best practices)
  *  - checks horizontal overflow, console errors, requests to other sites,
@@ -10,16 +10,18 @@
  *    cut table captions, "undefined" / "NaN" in the text
  *  - checks hover, focus, active and disabled states at 320 px
  *  - plays the quiz with the keyboard only and checks the mobile menu
+ *  - checks each pre-rendered page hydrates without console error, old #/ links redirect,
+ *    links change the page without reloading, and pages show their content with JavaScript off
  *  - saves screenshots to docs/screenshots/ (320, 375, 768 and 1280 px)
  *
  * Environment: CHROME_PATH (default /usr/bin/google-chrome).
  */
-import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { AxeBuilder } from '@axe-core/playwright';
+import { startStaticServer } from './static-server.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4173;
@@ -31,21 +33,10 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-
 
 mkdirSync(SHOTS, { recursive: true });
 
-function startServer() {
-  const proc = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
-  return new Promise((resolveP, reject) => {
-    const timer = setTimeout(() => reject(new Error('vite preview did not start')), 20000);
-    proc.stdout.on('data', (d) => {
-      if (String(d).includes(String(PORT))) {
-        clearTimeout(timer);
-        resolveP(proc);
-      }
-    });
-    proc.stderr.on('data', (d) => process.stderr.write(d));
-  });
-}
+/** Real address of a route: "/quiz" -> http://localhost:4173/how-french-is-it/quiz/ */
+const u = (route) => `${BASE}${route === '/' ? '' : `${route.slice(1)}/`}`;
 
-const report = { axe: [], layout: [], console: [], network: [], keyboard: [], states: [], checks: [] };
+const report = { axe: [], layout: [], console: [], network: [], keyboard: [], states: [], checks: [], seo: [] };
 const nameOf = (route) => (route === '/' ? 'home' : route.slice(1));
 
 /** Layout checks run inside the page. */
@@ -102,14 +93,16 @@ function pageChecks() {
 }
 
 async function main() {
-  const server = await startServer();
+  const server = await startStaticServer(PORT);
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   try {
     for (const width of [...WIDTHS, 375]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
       const page = await context.newPage();
       page.on('console', (m) => {
-        if (m.type() === 'error' || m.type() === 'warning') report.console.push({ width, type: m.type(), text: m.text() });
+        // The unknown address is meant to answer 404: Chrome logs that status as an error, which is expected there.
+        if (/status of 404/.test(m.text()) && page.url().includes('/not-a-page/')) return;
+        if (m.type() === 'error' || m.type() === 'warning') report.console.push({ width, type: m.type(), text: m.text(), url: page.url() });
       });
       page.on('pageerror', (e) => report.console.push({ width, type: 'pageerror', text: e.message }));
       page.on('requestfailed', (r) => {
@@ -120,7 +113,7 @@ async function main() {
       });
 
       for (const route of ROUTES) {
-        await page.goto(`${BASE}#${route}`, { waitUntil: 'networkidle' });
+        await page.goto(u(route), { waitUntil: 'networkidle' });
         await page.waitForSelector('#page-title');
         await page.waitForTimeout(150);
         if (width === 375) {
@@ -143,7 +136,7 @@ async function main() {
       }
 
       // Quiz, keyboard only.
-      await page.goto(`${BASE}#/quiz`, { waitUntil: 'networkidle' });
+      await page.goto(u('/quiz'), { waitUntil: 'networkidle' });
       const slider = page.locator('[role="slider"]');
       const initial = await slider.getAttribute('aria-valuetext');
       const revealDisabled = await page.getByRole('button', { name: 'Reveal' }).getAttribute('aria-disabled');
@@ -199,7 +192,7 @@ async function main() {
 
       // Mobile menu and Escape.
       if (width < 1120) {
-        await page.goto(`${BASE}#/`, { waitUntil: 'networkidle' });
+        await page.goto(u('/'), { waitUntil: 'networkidle' });
         const toggle = page.getByRole('button', { name: 'Menu' });
         await toggle.focus();
         await page.keyboard.press('Enter');
@@ -211,7 +204,7 @@ async function main() {
       }
 
       // Skip link.
-      await page.goto(`${BASE}#/method`, { waitUntil: 'networkidle' });
+      await page.goto(u('/method'), { waitUntil: 'networkidle' });
       await page.reload({ waitUntil: 'networkidle' });
       await page.keyboard.press('Tab');
       const skip = await page.evaluate(() => document.activeElement?.textContent);
@@ -220,17 +213,17 @@ async function main() {
       report.keyboard.push({ width, check: 'first Tab reaches "Skip to content" and Enter moves focus to main', ok: skip === 'Skip to content' && afterSkip === 'main', value: `${skip} -> ${afterSkip}` });
 
       // Extrapolation notice and Overview link to the Explorer.
-      await page.goto(`${BASE}#/explorer`, { waitUntil: 'networkidle' });
+      await page.goto(u('/explorer'), { waitUntil: 'networkidle' });
       await page.getByLabel('Year').selectOption('2024');
       report.checks.push({ width, check: 'Explorer shows the extrapolation notice for 2024', ok: (await page.locator('.notice--warning').count()) === 1 });
-      await page.goto(`${BASE}#/overview`, { waitUntil: 'networkidle' });
+      await page.goto(u('/overview'), { waitUntil: 'networkidle' });
       await page.locator('.ranking__link').first().click();
       await page.waitForSelector('.big-figure__value');
-      report.checks.push({ width, check: 'a bar on Overview opens the Explorer with the same settings', ok: /#\/explorer\?country=FRA&sector=\w+&year=2022/.test(page.url()), value: page.url().split('#')[1] });
+      report.checks.push({ width, check: 'a bar on Overview opens the Explorer with the same settings', ok: /\/how-french-is-it\/explorer\/\?country=FRA&sector=\w+&year=2022$/.test(page.url()), value: page.url() });
 
       // Interaction states at 320 px: hover, focus, active, disabled.
       if (width === 320) {
-        await page.goto(`${BASE}#/`, { waitUntil: 'networkidle' });
+        await page.goto(u('/'), { waitUntil: 'networkidle' });
         const primary = page.getByRole('link', { name: 'Start the quiz' });
         const bg = () => primary.evaluate((el) => getComputedStyle(el).backgroundColor);
         const rest = await bg();
@@ -244,7 +237,7 @@ async function main() {
         await page.mouse.move(0, 0);
         report.states.push({ check: 'primary button: rest, hover and active colours differ', ok: rest !== hover && hover !== active, value: `${rest} / ${hover} / ${active}` });
         // The mouse press above followed the link; come back to the home page for the focus check.
-        await page.goto(`${BASE}#/`, { waitUntil: 'networkidle' });
+        await page.goto(u('/'), { waitUntil: 'networkidle' });
         await page.reload({ waitUntil: 'networkidle' });
         let focusInfo = '';
         for (let i = 0; i < 12 && focusInfo.indexOf('Start the quiz') !== 0; i += 1) {
@@ -252,7 +245,7 @@ async function main() {
           focusInfo = await page.evaluate(() => `${document.activeElement?.textContent} ${getComputedStyle(document.activeElement).outlineWidth} ${getComputedStyle(document.activeElement).outlineStyle}`);
         }
         report.states.push({ check: 'keyboard focus on the primary button shows a 3 px ring', ok: /3px solid$/.test(focusInfo), value: focusInfo });
-        await page.goto(`${BASE}#/quiz`, { waitUntil: 'networkidle' });
+        await page.goto(u('/quiz'), { waitUntil: 'networkidle' });
         const disabled = await page.getByRole('button', { name: 'Reveal' }).evaluate((el) => ({ aria: el.getAttribute('aria-disabled'), bg: getComputedStyle(el).backgroundColor, cursor: getComputedStyle(el).cursor, h: el.getBoundingClientRect().height }));
         report.states.push({ check: 'disabled Reveal: aria-disabled, grey, not-allowed cursor, ≥ 44 px', ok: disabled.aria === 'true' && disabled.cursor === 'not-allowed' && disabled.h >= 44, value: JSON.stringify(disabled) });
         const motion = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--speed').trim());
@@ -262,20 +255,73 @@ async function main() {
       await context.close();
     }
 
+    // SEO routing checks (1280 px).
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const pg = await ctx.newPage();
+      const errors = [];
+      pg.on('console', (m) => {
+        if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text());
+      });
+      pg.on('pageerror', (e) => errors.push(e.message));
+      // Old hash addresses land on the real page, with their settings.
+      for (const [from, to] of [
+        ['#/', u('/')],
+        ['#/quiz', u('/quiz')],
+        ['#/sources', u('/sources')],
+        ['#/explorer?country=NLD&sector=C10T12&year=2022', `${u('/explorer')}?country=NLD&sector=C10T12&year=2022`],
+      ]) {
+        await pg.goto(`${BASE}${from}`, { waitUntil: 'networkidle' });
+        await pg.waitForSelector('#page-title');
+        report.seo.push({ check: `old link ${from} redirects`, ok: pg.url() === to, value: pg.url() });
+      }
+      const country = await pg.getByLabel('Country where it was bought').inputValue();
+      report.seo.push({ check: 'old Explorer link keeps its settings (country NLD)', ok: country === 'NLD', value: country });
+      // A menu link changes the page without reloading; Back returns to the previous page.
+      await pg.goto(u('/'), { waitUntil: 'networkidle' });
+      await pg.evaluate(() => {
+        window.__samePage = true;
+      });
+      await pg.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Method' }).click();
+      await pg.waitForURL(u('/method'));
+      // The <head> is updated in an effect just after the new page is painted: give it up to 2 s.
+      await pg.waitForFunction(() => document.title.startsWith('Method:'), null, { timeout: 2000 }).catch(() => {});
+      const state = await pg.evaluate(() => ({ same: window.__samePage === true, title: document.title, canonical: document.querySelector('link[rel=canonical]')?.href, h1: document.querySelector('h1')?.textContent }));
+      report.seo.push({ check: 'menu link opens Method without reloading and updates title and canonical', ok: state.same && state.h1 === 'Method' && state.canonical === 'https://axpood.github.io/how-french-is-it/method/' && state.title.startsWith('Method:'), value: JSON.stringify(state) });
+      await pg.goBack();
+      await pg.waitForURL(u('/'));
+      report.seo.push({ check: 'Back returns to the home page', ok: (await pg.locator('h1').textContent()) === 'How French Is It?', value: pg.url() });
+      // Changing a setting updates the query but not the canonical address.
+      await pg.goto(u('/compare'), { waitUntil: 'networkidle' });
+      await pg.getByLabel('Year', { exact: true }).selectOption('2020');
+      const cmp = await pg.evaluate(() => ({ url: location.href, canonical: document.querySelector('link[rel=canonical]')?.href }));
+      report.seo.push({ check: 'settings go into the query; canonical stays the bare page address', ok: cmp.url.includes('/compare/?') && cmp.url.includes('year=2020') && cmp.canonical === 'https://axpood.github.io/how-french-is-it/compare/', value: JSON.stringify(cmp) });
+      report.seo.push({ check: 'no console error or warning during these checks', ok: errors.length === 0, value: errors.join(' | ') });
+      await ctx.close();
+      // JavaScript off: every page still shows its title and main text.
+      const noJs = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+      const nj = await noJs.newPage();
+      for (const route of ROUTES.filter((r) => r !== '/not-a-page')) {
+        const res = await nj.goto(u(route));
+        const info = await nj.evaluate(() => ({ h1: document.querySelectorAll('h1').length, text: document.querySelector('main')?.innerText.length ?? 0 }));
+        report.seo.push({ check: `JavaScript off: ${route} answers 200 with one h1 and its text`, ok: res.status() === 200 && info.h1 === 1 && info.text > 200, value: `${res.status()}, h1 ${info.h1}, ${info.text} chars` });
+      }
+      const res404 = await nj.goto(u('/not-a-page'));
+      const has404 = await nj.locator('h1').textContent();
+      report.seo.push({ check: 'unknown address answers 404 with "Page not found" and stays there', ok: res404.status() === 404 && has404 === 'Page not found' && nj.url() === u('/not-a-page'), value: `${res404.status()} ${has404} ${nj.url()}` });
+      await noJs.close();
+    }
+
     // Reduced motion: animations off.
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
-    await p.goto(`${BASE}#/quiz`, { waitUntil: 'networkidle' });
+    await p.goto(u('/quiz'), { waitUntil: 'networkidle' });
     const dur = await p.locator('.button').first().evaluate((el) => getComputedStyle(el).transitionDuration);
     report.states.push({ check: 'prefers-reduced-motion turns transitions off', ok: dur.split(',').every((d) => parseFloat(d) === 0), value: dur });
     await ctx.close();
   } finally {
     await browser.close();
-    try {
-      process.kill(-server.pid, 'SIGTERM');
-    } catch {
-      server.kill();
-    }
+    server.close();
   }
 
   writeFileSync(resolve(ROOT, 'docs/qa-browser-report.json'), `${JSON.stringify(report, null, 2)}\n`);
@@ -283,13 +329,13 @@ async function main() {
   const layoutIssues = report.layout.filter(
     (l) => l.overflowX > 0 || l.smallText.length || l.smallTargets.length || l.cutCaptions.length || l.scrollableWithoutHint.length || l.focusRing.length || l.undefinedOrNaN || l.h1 !== 1 || l.headingSkips,
   );
-  const fails = [...report.keyboard, ...report.checks, ...report.states].filter((k) => !k.ok);
+  const fails = [...report.keyboard, ...report.checks, ...report.states, ...report.seo].filter((k) => !k.ok);
   console.log(`axe violations: ${report.axe.length} (serious or critical: ${serious.length})`);
   console.log(`pages × widths checked: ${report.layout.length}; with a layout issue: ${layoutIssues.length}`);
   for (const l of layoutIssues) console.log('  ', l.width, l.route, JSON.stringify({ overflowX: l.overflowX, smallText: l.smallText.slice(0, 3), smallTargets: l.smallTargets.slice(0, 3), cutCaptions: l.cutCaptions, noHint: l.scrollableWithoutHint, focusRing: l.focusRing.slice(0, 3), h1: l.h1, skips: l.headingSkips }));
   console.log(`console errors or warnings: ${report.console.length}; network problems: ${report.network.length}`);
-  for (const k of [...report.keyboard, ...report.checks, ...report.states]) console.log(`${k.ok ? 'PASS' : 'FAIL'} ${k.width ?? ''} ${k.check} (${k.value ?? ''})`);
-  console.log(`checks: ${[...report.keyboard, ...report.checks, ...report.states].length - fails.length}/${[...report.keyboard, ...report.checks, ...report.states].length} passed`);
+  for (const k of [...report.keyboard, ...report.checks, ...report.states, ...report.seo]) console.log(`${k.ok ? 'PASS' : 'FAIL'} ${k.width ?? ''} ${k.check} (${k.value ?? ''})`);
+  console.log(`checks: ${[...report.keyboard, ...report.checks, ...report.states, ...report.seo].length - fails.length}/${[...report.keyboard, ...report.checks, ...report.states, ...report.seo].length} passed`);
   if (serious.length || fails.length || report.console.length || report.network.length || layoutIssues.length) process.exitCode = 1;
 }
 

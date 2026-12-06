@@ -13,12 +13,13 @@
     "check:data": "node scripts/build-data.mjs --check",
     "dev": "vite",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "npm run check:data && npm run typecheck && vite build",
+    "build": "npm run check:data && npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "test:watch": "vitest",
     "qa:browser": "node scripts/qa-browser.mjs",
-    "qa:lighthouse": "node scripts/qa-lighthouse.mjs"
+    "qa:lighthouse": "node scripts/qa-lighthouse.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

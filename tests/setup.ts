@@ -4,7 +4,7 @@ import { cleanup } from '@testing-library/react';
 
 afterEach(() => {
   cleanup();
-  if (typeof window !== 'undefined') window.location.hash = '';
+  if (typeof window !== 'undefined') window.history.replaceState(null, '', '/');
 });
 
 // jsdom does not implement matchMedia; the app uses it for prefers-reduced-motion.

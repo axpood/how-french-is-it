@@ -64,7 +64,9 @@ The first time, Git will ask you to sign in to GitHub (a browser window opens). 
    - the Findings, Explorer, Overview, Over time and Compare pages show charts and tables;
    - the quiz goes to the end and shows a score;
    - the address `https://YOUR-USERNAME.github.io/how-french-is-it/sitemap.xml` shows your own address;
-   - an address that does not exist (e.g. `…/how-french-is-it/test`) sends you back to the home page.
+   - each page has its own address, for example `…/how-french-is-it/quiz/` and `…/how-french-is-it/method/`;
+   - an old address such as `…/how-french-is-it/#/quiz` opens `…/how-french-is-it/quiz/`;
+   - an address that does not exist (e.g. `…/how-french-is-it/test/`) shows “Page not found” with a link to the home page.
 
 Each time you push to `main`, the site is rebuilt and republished automatically.
 
@@ -89,25 +91,9 @@ The live site is rebuilt from the `main` branch only. Work on another branch, ch
 
 ## Step 6 — Being found on Google (Google Search Console)
 
-**Important:** Google decides alone whether and when to index a page. Indexing is **never guaranteed**. It usually takes **a few days to a few weeks**. Nothing in this project can force it.
+The full step-by-step guide, in French, is in [`SEO_GUIDE.md`](SEO_GUIDE.md): Search Console (URL-prefix property, verification, sitemap, URL inspection), Bing Webmaster Tools, how to check, and what to expect.
 
-To help Google find the site:
-
-1. Go to https://search.google.com/search-console and sign in with a Google account.
-2. Click **Add property** and choose **URL prefix**. Type `https://YOUR-USERNAME.github.io/how-french-is-it/`.
-3. Choose the verification method **HTML file**. Google gives you a file named like `google1234abcd.html`.
-4. Put that file, unchanged, in the project's `public/` folder. Then run:
-   ```bash
-   git add public/
-   git commit -m "Add Google Search Console verification file"
-   git push
-   ```
-5. Wait for the green tick in **Actions**, then click **Verify** in Search Console.
-6. In Search Console, open **Sitemaps** (left menu). Type `sitemap.xml` and click **Submit**.
-7. Optionally, open **URL inspection**, paste the address of your site and click **Request indexing**.
-8. Come back a few days later: the **Pages** report shows whether Google has indexed the site.
-
-Because the site uses addresses like `#/quiz`, Google treats everything after `#` as part of the same page. Only the home page is sure to be crawled; the Quiz, Findings, Explorer and other views are **not** guaranteed to appear as separate results. This is a known limit of hash routing, and this project does not try to work around it. Nothing here can promise a good position in Google results.
+**Important:** Google decides alone whether and when to index a page. Indexing is **never guaranteed**; it usually takes a few days to a few weeks. Nothing in this project can force it. There is no `robots.txt`: on a project site it would have to sit at `https://YOUR-USERNAME.github.io/robots.txt`, outside this repository, so the sitemap is submitted in Search Console instead.
 
 ## Troubleshooting
 

@@ -59,7 +59,7 @@
     {
       "preset": "mobile",
       "route": "/compare",
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,

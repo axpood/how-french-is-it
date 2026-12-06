@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ROUTES, hrefFor } from './router';
-import { OECD_ATTRIBUTION, REPO_URL } from '../lib/site';
-
-export const HOME_TITLE = 'How French Is It? – Where the value of what France buys is made';
+import { ROUTES, handleLinkClick, hrefFor } from './router';
+import { OECD_ATTRIBUTION, REPO_URL, siteUrl } from '../lib/site';
+import { applyHead } from '../lib/seo';
+import { useData } from './DataContext';
 
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
+  const { dataset } = useData();
   const mainRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,14 +24,16 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
   }, [menuOpen]);
   const firstRender = useRef(true);
 
+  // Links to other pages of the site change the page without reloading (they stay real <a href> links).
+  useEffect(() => {
+    document.addEventListener('click', handleLinkClick);
+    return () => document.removeEventListener('click', handleLinkClick);
+  }, []);
+
   // On every route change after the first: close the menu, scroll up and move focus to the page title.
   useEffect(() => {
-    const route = ROUTES.find((r) => r.path === path);
-    if (!route) document.title = 'Page not found · How French Is It?';
-    else document.title = route.path === '/' ? HOME_TITLE : `${route.title} · How French Is It?`;
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const home = ROUTES[0].description;
-    if (meta) meta.content = route ? route.description : home;
+    // The pre-rendered HTML already has the right <head>; this keeps it in step after moving between pages.
+    applyHead(path, dataset, siteUrl());
     setMenuOpen(false);
     if (firstRender.current) {
       firstRender.current = false;
@@ -39,7 +42,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
     window.scrollTo({ top: 0 });
     const heading = document.getElementById('page-title');
     (heading ?? mainRef.current)?.focus();
-  }, [path]);
+  }, [path, dataset]);
 
   const skipToContent = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -100,16 +103,16 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
                 Source code on GitHub
               </a>
             </li>
-            <li>
-              <a href={hrefFor('/sources')}>Sources</a>
-            </li>
-            <li>
-              <a href={hrefFor('/method')}>Method</a>
-            </li>
-            <li>
-              <a href={hrefFor('/limitations')}>Limitations</a>
-            </li>
           </ul>
+          <nav aria-label="All pages">
+            <ul className="footer-links">
+              {ROUTES.map((r) => (
+                <li key={r.path}>
+                  <a href={hrefFor(r.path)}>{r.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </footer>
     </>
