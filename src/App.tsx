@@ -4,6 +4,7 @@ import { ErrorBoundary } from './components/ui';
 import { HomePage } from './pages/HomePage';
 import { QuizPage } from './pages/QuizPage';
 import { ExplorerPage } from './pages/ExplorerPage';
+import { OverviewPage } from './pages/OverviewPage';
 import { TimePage } from './pages/TimePage';
 import { ComparePage } from './pages/ComparePage';
 import { MethodPage } from './pages/MethodPage';
@@ -15,6 +16,7 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   '/': HomePage,
   '/quiz': QuizPage,
   '/explorer': ExplorerPage,
+  '/overview': OverviewPage,
   '/time': TimePage,
   '/compare': ComparePage,
   '/method': MethodPage,

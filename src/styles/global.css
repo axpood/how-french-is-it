@@ -1222,3 +1222,94 @@ a:hover {
     padding: 0.5rem 0.6rem;
   }
 }
+
+/* ------------------------------------------------------------------ Overview ranking */
+
+.ranking {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ranking__link {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  grid-template-areas:
+    'rank label value'
+    'rank bar bar';
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--speed) ease;
+}
+
+.ranking__link:hover {
+  background: #eef2f8;
+}
+
+.ranking__link:active {
+  background: #e1e8f2;
+}
+
+.ranking__link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ranking__rank {
+  grid-area: rank;
+  align-self: start;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking__label {
+  grid-area: label;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #9aa7ba;
+  text-underline-offset: 3px;
+}
+
+.ranking__link:hover .ranking__label {
+  text-decoration-color: currentColor;
+}
+
+.ranking__value {
+  grid-area: value;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking__bar {
+  grid-area: bar;
+  width: 100%;
+  height: 12px;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ranking__track {
+  fill: #e6ebf2;
+}
+
+.ranking-totals {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--border);
+}
+
+.data-table__group-title {
+  background: #eef2f8;
+  font-weight: 700;
+  text-align: left;
+}

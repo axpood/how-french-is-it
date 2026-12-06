@@ -9,10 +9,12 @@ export interface RouteDef {
 /** Hash routes (GitHub Pages serves a single index.html). */
 export const ROUTES: RouteDef[] = [
   { path: '/', label: 'Home', title: 'How French Is It?' },
-  { path: '/quiz', label: 'Quiz', title: 'Guess first – quiz' },
+  { path: '/quiz', label: 'Quiz', title: 'Quiz' },
+  { path: '/findings', label: 'Findings', title: 'Findings' },
   { path: '/explorer', label: 'Explorer', title: 'Explorer' },
-  { path: '/time', label: 'Time', title: 'Over time' },
-  { path: '/compare', label: 'Compare', title: 'Compare countries' },
+  { path: '/overview', label: 'Overview', title: 'Overview' },
+  { path: '/time', label: 'Over time', title: 'Over time' },
+  { path: '/compare', label: 'Compare', title: 'Compare' },
   { path: '/method', label: 'Method', title: 'Method' },
   { path: '/limitations', label: 'Limitations', title: 'Limitations' },
   { path: '/sources', label: 'Sources', title: 'Sources' },
@@ -28,6 +30,23 @@ export function parseHash(hash: string): string | null {
 
 export function hrefFor(path: string): string {
   return `#${path}`;
+}
+
+/** Query part of a hash address: "#/explorer?country=FRA&year=2022" -> URLSearchParams. */
+export function hashParams(hash: string = typeof window === 'undefined' ? '' : window.location.hash): URLSearchParams {
+  const i = hash.indexOf('?');
+  return new URLSearchParams(i === -1 ? '' : hash.slice(i + 1));
+}
+
+/** Address of the Explorer set to one country, sector and year. */
+export function explorerHref(country: string, sectorId: string, year: number): string {
+  return `#/explorer?${new URLSearchParams({ country, sector: sectorId, year: String(year) }).toString()}`;
+}
+
+/** Keeps the address in step with the current settings without adding a history entry or reloading the page. */
+export function replaceHashQuery(path: string, params: Record<string, string>): void {
+  const next = `#${path}?${new URLSearchParams(params).toString()}`;
+  if (window.location.hash !== next) window.history.replaceState(window.history.state, '', next);
 }
 
 export function useHashRoute(): string {

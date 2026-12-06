@@ -106,7 +106,7 @@ export function QuizPage() {
       <div className="quiz">
         <header className="page-header">
           <h1 id="page-title" tabIndex={-1}>
-            Guess first
+            Quiz
           </h1>
         </header>
         <section className="card result-card" aria-labelledby="score-title">
@@ -231,10 +231,10 @@ export function QuizPage() {
     <div className="quiz">
       <header className="page-header">
         <h1 id="page-title" tabIndex={-1}>
-          Guess first
+          Quiz
         </h1>
         <p className="page-header__intro">
-          For each sector, guess what share of the value of what was bought in {countryName} in {QUIZ_YEAR} was added in{' '}
+          Guess first. For each sector, guess what share of the value of what was bought in {countryName} in {QUIZ_YEAR} was added in{' '}
           {countryName}. The rest was added in other countries.
         </p>
       </header>
