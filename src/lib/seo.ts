@@ -154,7 +154,9 @@ export function structuredData(path: string, dataset: Dataset, siteUrl: string):
       isBasedOn: {
         '@type': 'Dataset',
         name: dataset.meta.edition,
+        description: `OECD Trade in Value Added (TiVA) database, ${dataset.meta.edition}, indicator ${dataset.meta.indicator}.`,
         url: OECD_TIVA_EXPLORER_URL,
+        license: DATA_LICENCE_URL,
         creator: { '@type': 'Organization', name: 'OECD' },
       },
     });

@@ -121,6 +121,10 @@ describe('Structured data (JSON-LD)', () => {
     expect((ds.spatialCoverage as { name: string }[]).map((p) => p.name)).toEqual(['France', 'Netherlands', 'Germany']);
     expect(String(ds.description)).toContain('TiVA 2026 edition');
     expect(String(ds.description).length).toBeGreaterThanOrEqual(50);
+    // Google's Rich Results Test treats the source as a Dataset too: it needs its own description.
+    const source = ds.isBasedOn as Record<string, unknown>;
+    expect(String(source.description).length).toBeGreaterThanOrEqual(50);
+    expect(source.license).toBe('https://creativecommons.org/licenses/by/4.0/');
     for (const p of PATHS.filter((x) => x !== '/sources')) {
       expect(structuredData(p, defaultDataset, SITE).some((b) => (b as { '@type': string })['@type'] === 'Dataset'), p).toBe(false);
     }
