@@ -4,6 +4,8 @@ An interactive website that shows **what share of the value of goods and service
 
 A “made in France” label does not tell you where the value of a product is created. This site uses a statistical indicator, the **origin of value added in final demand** (OECD TiVA database, 2026 edition). It never presents that statistic as the legal label.
 
+**Live site:** https://axpood.github.io/how-french-is-it/
+
 - 8-question quiz (“Guess first”), with a score out of 100
 - Explorer: origin of value added by country, sector and year (stacked bar + table)
 - Over time: French share from 1995 to 2024 for one sector
@@ -130,7 +132,7 @@ The following points are honest assumptions or checks that could not be complete
 4. **INSEE “industrie” = manufacturing.** INSEE lists energy separately, so “industrie” is treated as manufacturing (OECD code `C`); the exact correspondence of industry lists was not checked.
 5. **The TiVA 2026 guide PDF is not stored** in `data/raw/`: it could be read in a browser, but not saved with the tools used. The pages used are cited.
 6. **The DGCCRF page** on “Fabriqué en France” could not be opened in full; only a search excerpt was read. The legal 45% example on the site relies on the Direction générale des Entreprises page, which was read.
-7. **Real deployment.** The GitHub Actions workflow, the 404 fallback, the sitemap and robots.txt were built and checked locally, but the site has **not been published** on GitHub Pages. Indexing by Google is never guaranteed.
+7. **Real deployment.** The site is published on GitHub Pages (6 December 2026) and the GitHub Actions run passed tests, build and deploy. On the live site, all 8 pages and the not-found page were opened in Chrome: correct titles, no horizontal overflow at desktop width, no request to another site, and sitemap.xml, robots.txt, canonical and Open Graph URLs point to the live address. axe and Lighthouse were run on a local server only, not on the live URL. Indexing by Google is never guaranteed.
 8. **Screen readers.** Accessibility was tested automatically (axe-core, Lighthouse) and with keyboard-only scripts, not with a real screen reader (NVDA, VoiceOver).
 9. **Browsers.** The site was tested in Chrome only (headless). Firefox and Safari were not tested.
 10. **Dev-tool advisories.** `npm audit` reports moderate advisories in dependencies of `exceljs`, a development-only tool used to read the INSEE file at build time. It is not shipped to visitors.
