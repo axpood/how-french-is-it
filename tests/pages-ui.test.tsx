@@ -144,11 +144,18 @@ describe('Accessibility (axe-core in jsdom; colour contrast is checked in the re
   it('the revealed quiz answer and the score screen have no serious or critical violation', async () => {
     const user = userEvent.setup();
     renderAt('/quiz');
-    await user.click(screen.getByRole('button', { name: 'Reveal' }));
     let violations = await axeViolations();
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+    const chooseAndReveal = async () => {
+      screen.getByRole('slider', { name: 'Your guess' }).focus();
+      await user.keyboard('{End}');
+      await user.click(screen.getByRole('button', { name: 'Reveal' }));
+    };
+    await chooseAndReveal();
+    violations = await axeViolations();
+    expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
     for (let i = 0; i < 8; i += 1) {
-      if (i > 0) await user.click(screen.getByRole('button', { name: 'Reveal' }));
+      if (i > 0) await chooseAndReveal();
       await user.click(screen.getByRole('button', { name: i === 7 ? 'See my score' : 'Next question' }));
     }
     violations = await axeViolations();

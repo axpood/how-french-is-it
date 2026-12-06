@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   bestAndWorst,
   CLOSE_THRESHOLD,
+  estimateSummary,
+  resultText,
+  summarySentence,
   finalScore,
   gapFeedback,
   questionPoints,
@@ -121,5 +124,29 @@ describe('quiz configuration', () => {
     expect(QUIZ_SECTORS).toHaveLength(8);
     expect(new Set(QUIZ_SECTORS).size).toBe(8);
     expect(QUIZ_YEAR).toBe(2022);
+  });
+});
+
+describe('estimateSummary, summarySentence and resultText', () => {
+  const r = (estimate: number, actual: number) => ({ sectorId: 'X', estimate, actual, points: 0 });
+
+  it('counts over-, under- and exact estimates', () => {
+    expect(estimateSummary([r(50, 40), r(10, 40.5), r(30, 30), r(80, 79.9)])).toEqual({ over: 2, under: 1, exact: 1, total: 4 });
+    expect(estimateSummary([])).toEqual({ over: 0, under: 0, exact: 0, total: 0 });
+  });
+
+  it('writes the summary sentence from the counts', () => {
+    expect(summarySentence({ over: 5, under: 3, exact: 0, total: 8 }, 'France')).toBe(
+      'You overestimated the share added in France in 5 of 8 sectors and underestimated it in 3.',
+    );
+    expect(summarySentence({ over: 2, under: 5, exact: 1, total: 8 }, 'France')).toBe(
+      'You overestimated the share added in France in 2 of 8 sectors, underestimated it in 5 and matched it exactly in 1.',
+    );
+  });
+
+  it('builds the copied text without any personal data', () => {
+    expect(resultText({ score: 74.125, best: ['A'], worst: ['B', 'C'], url: 'https://example.org/' })).toBe(
+      'How French Is It? – my quiz result\nScore: 74 / 100\nBest estimated: A\nLeast well estimated: B, C\nTry it: https://example.org/',
+    );
   });
 });

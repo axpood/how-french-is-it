@@ -77,6 +77,41 @@ export function bestAndWorst(results: QuestionResult[]): { best: QuestionResult[
   };
 }
 
+export interface EstimateSummary {
+  over: number;
+  under: number;
+  exact: number;
+  total: number;
+}
+
+/** How many guesses were above, below or equal to the official figure. */
+export function estimateSummary(results: QuestionResult[]): EstimateSummary {
+  const over = results.filter((r) => r.estimate > r.actual).length;
+  const under = results.filter((r) => r.estimate < r.actual).length;
+  return { over, under, exact: results.length - over - under, total: results.length };
+}
+
+/** "You overestimated the share added in France in 5 of 8 sectors and underestimated it in 3." */
+export function summarySentence(summary: EstimateSummary, placeName: string): string {
+  const { over, under, exact, total } = summary;
+  const sectorWord = total === 1 ? 'sector' : 'sectors';
+  let text = `You overestimated the share added in ${placeName} in ${over} of ${total} ${sectorWord}`;
+  if (exact > 0) text += `, underestimated it in ${under} and matched it exactly in ${exact}.`;
+  else text += ` and underestimated it in ${under}.`;
+  return text;
+}
+
+/** Plain text copied by "Copy my result". Contains no personal data. */
+export function resultText({ score, best, worst, url }: { score: number; best: string[]; worst: string[]; url: string }): string {
+  return [
+    'How French Is It? – my quiz result',
+    `Score: ${Math.round(score)} / 100`,
+    `Best estimated: ${best.join(', ')}`,
+    `Least well estimated: ${worst.join(', ')}`,
+    `Try it: ${url}`,
+  ].join('\n');
+}
+
 function assertShare(value: number, name: string): void {
   if (!Number.isFinite(value) || value < 0 || value > 100) {
     throw new RangeError(`The ${name} must be a number between 0 and 100 (received ${value}).`);

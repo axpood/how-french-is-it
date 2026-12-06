@@ -61,7 +61,7 @@ Nothing fails before any change.
 | Result | Value |
 |---|---|
 | Violations (any impact) | **0** on all 24 page × width combinations |
-| “Incomplete” (axe could not decide) | `color-contrast` on Explorer (10 nodes), Time (14), Compare (13): text drawn over SVG patterns or overlapping shapes. Checked by hand below (defect A1). |
+| “Incomplete” (axe could not decide) | `color-contrast` on Explorer (10 nodes), Time (14), Compare (13): text drawn inside SVG charts. Checked by hand: see A1 and A5. |
 | Console errors or warnings | none |
 | Requests to other sites | none |
 | Horizontal page overflow | none at any width |
@@ -94,7 +94,7 @@ Audits scored below 0.9 (informational, they do not lower the category score her
 
 | # | Where | Defect | Evidence |
 |---|---|---|---|
-| A1 | Explorer (stacked bar) | White value labels sit on the textured “Rest of the EU” (dots) and “Rest of the world” (stripes) segments. Where a white dot or stripe passes under the text, contrast falls to **1.58:1** (dots) and **2.12:1** (stripes), well under 4.5:1. On plain segments it is fine (4.76:1 to 10.31:1). | Computed: white on `#64748B` blended with 65 % white = 1.58; white on `#57534E` blended with 55 % white = 2.12. axe marks these nodes “incomplete”. |
+| A1 | Explorer (stacked bar) | **Correction after reading the code: not a defect.** axe could not compute the contrast of the white labels on the textured “Rest of the EU” and “Rest of the world” segments. `StackedBar.tsx` draws a solid pill of the base colour under each label on a textured segment, so the label never sits on a dot or a stripe: contrast is 4.76:1 (`#64748B`) and 7.63:1 (`#57534E`). A first version of this table wrongly reported 1.58:1 and 2.12:1. | Code review of `src/components/StackedBar.tsx`; computed ratios. |
 | A2 | Header, 320 and 768 px | The “Menu” button opens the menu but **Escape does not close it** (`aria-expanded` stays `true`). | Keyboard test: Enter → `true`; Escape → still `true`. |
 | A3 | Footer, all pages | Footer links (Sources, Method, Limitations) are **43.2 px** high, just under the 44 px target. The source links on the Sources page are 43 px high too. | Measured bounding boxes. |
 | A4 | Text in paragraphs | Inline links inside sentences (for example “Read how the figures are calculated”, “Exact URLs”, “Over time”, “Method”) are 20 px high. WCAG 2.5.8 exempts inline links, but the brief asks for 44 px touch targets. | Measured bounding boxes. |
