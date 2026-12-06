@@ -1,0 +1,84 @@
+/**
+ * Quiz rules (pure functions). The formulas are shown on the Method page.
+ *
+ *   points  = max(0, round(100 − 2.5 × |estimate − actual|))   (shares in percentage points)
+ *   score   = mean of the points of all questions               (out of 100)
+ *   "Close" when |estimate − actual| ≤ 5 points, otherwise "Off by X points".
+ */
+import { formatPoints } from './format';
+
+/** The 8 quiz sectors, in the order they are asked. */
+export const QUIZ_SECTORS = ['C26', 'C13T15', 'C29', 'C21', 'D', 'C10T12', 'I', 'F'] as const;
+export const QUIZ_COUNTRY = 'FRA';
+/** Latest year not built from extrapolated tables. */
+export const QUIZ_YEAR = 2022;
+
+export const POINTS_PER_PERCENTAGE_POINT = 2.5;
+export const CLOSE_THRESHOLD = 5;
+
+export function questionPoints(estimate: number, actual: number): number {
+  assertShare(estimate, 'estimate');
+  assertShare(actual, 'actual value');
+  const gap = Math.abs(estimate - actual);
+  return Math.max(0, Math.round(100 - POINTS_PER_PERCENTAGE_POINT * gap));
+}
+
+export function finalScore(points: number[]): number {
+  if (points.length === 0) return 0;
+  for (const p of points) {
+    if (!Number.isFinite(p) || p < 0 || p > 100) throw new RangeError(`Invalid question score: ${p}.`);
+  }
+  return points.reduce((s, p) => s + p, 0) / points.length;
+}
+
+export type GapDirection = 'over' | 'under' | 'exact';
+
+export interface GapFeedback {
+  close: boolean;
+  gap: number;
+  direction: GapDirection;
+  /** "Close" or "Off by X points" */
+  headline: string;
+  /** e.g. "You overestimated by 12.0 points." */
+  detail: string;
+}
+
+export function gapFeedback(estimate: number, actual: number): GapFeedback {
+  assertShare(estimate, 'estimate');
+  assertShare(actual, 'actual value');
+  const signed = estimate - actual;
+  const gap = Math.abs(signed);
+  const direction: GapDirection = signed > 0 ? 'over' : signed < 0 ? 'under' : 'exact';
+  const close = gap <= CLOSE_THRESHOLD;
+  const headline = close ? 'Close' : `Off by ${formatPoints(gap)}`;
+  let detail: string;
+  if (direction === 'exact') detail = 'Spot on: your guess matches the official figure.';
+  else if (direction === 'over') detail = `You overestimated by ${formatPoints(gap)}.`;
+  else detail = `You underestimated by ${formatPoints(gap)}.`;
+  return { close, gap, direction, headline, detail };
+}
+
+export interface QuestionResult {
+  sectorId: string;
+  estimate: number;
+  actual: number;
+  points: number;
+}
+
+/** Best- and worst-estimated questions (by gap). Ties keep quiz order. */
+export function bestAndWorst(results: QuestionResult[]): { best: QuestionResult[]; worst: QuestionResult[] } {
+  if (results.length === 0) return { best: [], worst: [] };
+  const gaps = results.map((r) => Math.abs(r.estimate - r.actual));
+  const min = Math.min(...gaps);
+  const max = Math.max(...gaps);
+  return {
+    best: results.filter((_, i) => gaps[i] === min),
+    worst: results.filter((_, i) => gaps[i] === max),
+  };
+}
+
+function assertShare(value: number, name: string): void {
+  if (!Number.isFinite(value) || value < 0 || value > 100) {
+    throw new RangeError(`The ${name} must be a number between 0 and 100 (received ${value}).`);
+  }
+}

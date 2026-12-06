@@ -1,0 +1,105 @@
+import { Component, useId, type ErrorInfo, type ReactNode } from 'react';
+
+/** Labelled native <select>. */
+export function SelectField<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  hint,
+}: {
+  label: string;
+  value: T;
+  options: Array<{ value: T; label: string }>;
+  onChange: (value: T) => void;
+  hint?: string;
+}) {
+  const id = useId();
+  const hintId = `${id}-hint`;
+  return (
+    <div className="field">
+      <label htmlFor={id} className="field__label">
+        {label}
+      </label>
+      {hint && (
+        <p id={hintId} className="field__hint">
+          {hint}
+        </p>
+      )}
+      <select
+        id={id}
+        className="field__control"
+        value={String(value)}
+        aria-describedby={hint ? hintId : undefined}
+        onChange={(e) => {
+          const raw = e.target.value;
+          const match = options.find((o) => String(o.value) === raw);
+          if (match) onChange(match.value);
+        }}
+      >
+        {options.map((o) => (
+          <option key={String(o.value)} value={String(o.value)}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+/** Callout used for projection years and other notes. */
+export function Notice({ children, tone = 'info', title }: { children: ReactNode; tone?: 'info' | 'warning'; title?: string }) {
+  return (
+    <div className={`notice notice--${tone}`}>
+      {title && <p className="notice__title">{title}</p>}
+      <div>{children}</div>
+    </div>
+  );
+}
+
+/** Message shown when the data needed by a view cannot be found. */
+export function DataErrorMessage({ error }: { error: unknown }) {
+  const message = error instanceof Error ? error.message : String(error);
+  return (
+    <div className="notice notice--error" role="alert">
+      <p className="notice__title">This view cannot be shown</p>
+      <p>The data it needs is missing from the dataset: {message}</p>
+      <p>
+        No figure has been estimated or filled in to replace it. <a href="#/sources">See the data sources</a>.
+      </p>
+    </div>
+  );
+}
+
+/** Catches rendering errors so one broken view never blanks the whole site. */
+export class ErrorBoundary extends Component<{ children: ReactNode; resetKey?: string }, { error: unknown }> {
+  state = { error: null as unknown };
+
+  static getDerivedStateFromError(error: unknown) {
+    return { error };
+  }
+
+  componentDidUpdate(prev: { resetKey?: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });
+  }
+
+  componentDidCatch(error: unknown, info: ErrorInfo) {
+    if (import.meta.env.DEV) console.error(error, info.componentStack);
+  }
+
+  render() {
+    if (this.state.error) return <DataErrorMessage error={this.state.error} />;
+    return this.props.children;
+  }
+}
+
+export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+  return (
+    <header className="page-header">
+      <h1 id="page-title" tabIndex={-1}>
+        {title}
+      </h1>
+      {intro && <div className="page-header__intro">{intro}</div>}
+    </header>
+  );
+}

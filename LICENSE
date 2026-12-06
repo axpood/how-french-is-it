@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 The "How French Is It?" authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+DATA — NOT COVERED BY THE MIT LICENCE ABOVE
+-------------------------------------------------------------------------------
+
+The MIT licence applies to the source code only. The data files keep the
+licence of their publishers:
+
+* data/raw/oecd_tiva2026_fdva_FRA_NLD_DEU.csv, data/raw/TiVA_2026_structure_coverage.xlsx
+  and the values derived from them in src/data/dataset.json:
+  © OECD. OECD content published since 1 July 2024 is generally available
+  under the Creative Commons Attribution 4.0 International licence (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/ . Attribution: "Source: OECD (2026),
+  Trade in Value Added (TiVA) 2026 edition: Origin of value added in final demand."
+  The shares, groupings and sentences are calculations by this project; the OECD
+  does not endorse them.
+
+* data/raw/insee_ia89_donnees.xlsx, data/raw/insee_ia89.pdf and the values derived
+  from them in src/data/benchmarks.json:
+  © INSEE. Reused under the Licence Ouverte / Open Licence 2.0 (Etalab),
+  https://www.etalab.gouv.fr/licence-ouverte-open-licence . Attribution:
+  "Source : Insee, Insee Analyses n° 89, 30 octobre 2023."
+
+See data/raw/SOURCES.md for exact URLs and download dates.

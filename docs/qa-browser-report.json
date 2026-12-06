@@ -1,0 +1,115 @@
+{
+  "axe": [],
+  "overflow": [],
+  "console": [],
+  "network": [],
+  "keyboard": [
+    {
+      "width": 320,
+      "check": "slider moves by 1 per arrow key (50 − 25 = 25)",
+      "ok": true,
+      "value": "25"
+    },
+    {
+      "width": 320,
+      "check": "Tab from slider reaches the Reveal button",
+      "ok": true,
+      "value": "Reveal"
+    },
+    {
+      "width": 320,
+      "check": "focus moves to the result after Reveal",
+      "ok": true,
+      "value": "result-title"
+    },
+    {
+      "width": 320,
+      "check": "quiz completed with the keyboard; focus on the score",
+      "ok": true,
+      "value": "score-title"
+    },
+    {
+      "width": 320,
+      "check": "first Tab reaches \"Skip to content\" and Enter moves focus to main",
+      "ok": true,
+      "value": "Skip to content -> main"
+    },
+    {
+      "width": 768,
+      "check": "slider moves by 1 per arrow key (50 − 25 = 25)",
+      "ok": true,
+      "value": "25"
+    },
+    {
+      "width": 768,
+      "check": "Tab from slider reaches the Reveal button",
+      "ok": true,
+      "value": "Reveal"
+    },
+    {
+      "width": 768,
+      "check": "focus moves to the result after Reveal",
+      "ok": true,
+      "value": "result-title"
+    },
+    {
+      "width": 768,
+      "check": "quiz completed with the keyboard; focus on the score",
+      "ok": true,
+      "value": "score-title"
+    },
+    {
+      "width": 768,
+      "check": "first Tab reaches \"Skip to content\" and Enter moves focus to main",
+      "ok": true,
+      "value": "Skip to content -> main"
+    },
+    {
+      "width": 1280,
+      "check": "slider moves by 1 per arrow key (50 − 25 = 25)",
+      "ok": true,
+      "value": "25"
+    },
+    {
+      "width": 1280,
+      "check": "Tab from slider reaches the Reveal button",
+      "ok": true,
+      "value": "Reveal"
+    },
+    {
+      "width": 1280,
+      "check": "focus moves to the result after Reveal",
+      "ok": true,
+      "value": "result-title"
+    },
+    {
+      "width": 1280,
+      "check": "quiz completed with the keyboard; focus on the score",
+      "ok": true,
+      "value": "score-title"
+    },
+    {
+      "width": 1280,
+      "check": "first Tab reaches \"Skip to content\" and Enter moves focus to main",
+      "ok": true,
+      "value": "Skip to content -> main"
+    }
+  ],
+  "checks": [
+    {
+      "width": 320,
+      "check": "Explorer shows the extrapolation notice for 2024",
+      "ok": true
+    },
+    {
+      "width": 768,
+      "check": "Explorer shows the extrapolation notice for 2024",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "check": "Explorer shows the extrapolation notice for 2024",
+      "ok": true
+    }
+  ]
+}

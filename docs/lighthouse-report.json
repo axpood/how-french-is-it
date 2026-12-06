@@ -1,0 +1,150 @@
+{
+  "lighthouseVersion": "13.7.0",
+  "date": "2026-12-05",
+  "results": [
+    {
+      "preset": "mobile",
+      "route": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/quiz",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/explorer",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/time",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/compare",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/method",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/limitations",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "mobile",
+      "route": "/sources",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/quiz",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/explorer",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/time",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/compare",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/method",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/limitations",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    },
+    {
+      "preset": "desktop",
+      "route": "/sources",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "failedBinaryAudits": []
+    }
+  ]
+}

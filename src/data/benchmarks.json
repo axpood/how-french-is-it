@@ -1,0 +1,54 @@
+{
+  "source": "INSEE, Insee Analyses n° 89 (30 October 2023), \"Produire en France plutôt qu’à l’étranger, quelles conséquences ?\"",
+  "url": "https://www.insee.fr/fr/statistiques/7702892",
+  "file": "data/raw/insee_ia89_donnees.xlsx",
+  "definition": "Domestic value-added content of French domestic final demand (\"made in France\").",
+  "tables": "WIOD long-run tables (University of Groningen) and Eurostat FIGARO 2022",
+  "units": "percent",
+  "items": [
+    {
+      "id": "all-2015",
+      "label": "All industries",
+      "year": 2015,
+      "value": 78.5,
+      "sheet": "Figure 2",
+      "column": "France",
+      "compare": {
+        "country": "FRA",
+        "sector": "_T",
+        "year": 2015
+      }
+    },
+    {
+      "id": "manufacturing-2015",
+      "label": "Manufacturing (\"industrie\")",
+      "year": 2015,
+      "value": 39.9,
+      "sheet": "Figure 1",
+      "column": "Industrie",
+      "compare": {
+        "country": "FRA",
+        "sector": "C",
+        "year": 2015
+      }
+    },
+    {
+      "id": "all-2019",
+      "label": "All industries",
+      "year": 2019,
+      "value": 77.9,
+      "sheet": "Figure 2",
+      "column": "France",
+      "compare": null
+    },
+    {
+      "id": "manufacturing-2019",
+      "label": "Manufacturing (\"industrie\")",
+      "year": 2019,
+      "value": 37.8,
+      "sheet": "Figure 1",
+      "column": "Industrie",
+      "compare": null
+    }
+  ]
+}
