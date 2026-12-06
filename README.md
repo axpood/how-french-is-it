@@ -96,7 +96,7 @@ Stack: React 19, Vite 8, TypeScript (strict), plain CSS, hand-made SVG charts.
 - **INSEE, Insee Analyses n° 89 (2023), “Produire en France plutôt qu’à l’étranger, quelles conséquences ?”** https://www.insee.fr/fr/statistiques/7702892 — used for the cross-check.
 - **Direction générale des Entreprises, “Le made in France pour les consommateurs”.** https://www.entreprises.gouv.fr/fr/industrie/politique-industrielle/made-france-pour-consommateurs — legal rule of origin.
 
-All pages accessed on 5 December 2026. The full list is on the site’s Sources page and in `data/raw/SOURCES.md`.
+Pages accessed on 5 December 2026 (the DGCCRF page on 6 December 2026). The full list is on the site’s Sources page and in `data/raw/SOURCES.md`.
 
 ## Limitations
 
@@ -126,14 +126,13 @@ Honest assumptions, and checks that could not be completed:
 3. **Licence statement on the dataset itself.** CC BY 4.0 is taken from the OECD’s general open-access policy; no licence line was found on the FDVA dataflow page.
 4. **INSEE “industrie” = manufacturing.** INSEE lists energy separately, so “industrie” is treated as manufacturing (OECD code `C`); the exact correspondence of industry lists was not checked.
 5. **The TiVA 2026 guide PDF is not stored** in `data/raw/`: it could be read in a browser but not saved. The pages used are cited.
-6. **The DGCCRF page** on “Fabriqué en France” could not be opened in full. The 45% example relies on the Direction générale des Entreprises page, which was read.
-7. **Screen readers.** The quiz slider is a custom ARIA slider (a native range always has a value). It was tested with axe-core, Lighthouse and keyboard scripts, not with a real screen reader (NVDA, VoiceOver, TalkBack), so how each reader announces “No value chosen yet” was not heard.
-8. **Browsers and devices.** Tested in headless Chrome only, with small screens simulated. Firefox, Safari and real phones were not tested; touch was tested with simulated pointer events.
-9. **Clipboard.** “Copy my result” was tested with a simulated clipboard and with the fallback field, not on a real phone.
-10. **Live site.** axe and Lighthouse run on a local production preview; the public address is checked by opening the pages, not with these tools.
-11. **Search engines.** Indexing by Google is never guaranteed, and with hash routing the sub-pages may not be indexed separately.
-12. **Two sentences on protected pages.** The Method page says the 1 to 3 point gap with INSEE comes from the different tables and balancing methods; the Limitations page says a price jump of imported inputs raises the foreign share. These texts were left unchanged on purpose; they are explanations, not figures from a source.
-13. **Dev-tool advisories.** `npm audit` reports moderate advisories in dependencies of `exceljs`, a development-only tool used to read the INSEE file at build time. It is not shipped to visitors (`npm audit --omit=dev`: 0 vulnerabilities).
+6. **Screen readers.** The quiz slider is a custom ARIA slider (a native range always has a value). It was tested with axe-core, Lighthouse and keyboard scripts, not with a real screen reader (NVDA, VoiceOver, TalkBack), so how each reader announces “No value chosen yet” was not heard.
+7. **Browsers and devices.** Tested in headless Chrome only, with small screens simulated. Firefox, Safari and real phones were not tested; touch was tested with simulated pointer events.
+8. **Clipboard.** “Copy my result” was tested with a simulated clipboard and with the fallback field, not on a real phone.
+9. **Live site.** axe and Lighthouse run on a local production preview; the public address is checked by opening the pages, not with these tools.
+10. **Search engines.** Indexing by Google is never guaranteed, and with hash routing the sub-pages may not be indexed separately.
+11. **Two sentences on protected pages.** The Method page says the 1 to 3 point gap with INSEE comes from the different tables and balancing methods; the Limitations page says a price jump of imported inputs raises the foreign share. These texts were left unchanged on purpose; they are explanations, not figures from a source.
+12. **Dev-tool advisories.** `npm audit` reports moderate advisories in dependencies of `exceljs`, a development-only tool used to read the INSEE file at build time. It is not shipped to visitors (`npm audit --omit=dev`: 0 vulnerabilities).
 
 ## Licence
 

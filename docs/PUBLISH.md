@@ -63,7 +63,7 @@ The first time, Git will ask you to sign in to GitHub (a browser window opens). 
    - the home page opens, and "Start the quiz" works;
    - the Findings, Explorer, Overview, Over time and Compare pages show charts and tables;
    - the quiz goes to the end and shows a score;
-   - the address `https://YOUR-USERNAME.github.io/how-french-is-it/sitemap.xml` shows your own address (not `YOUR-GITHUB-USERNAME`);
+   - the address `https://YOUR-USERNAME.github.io/how-french-is-it/sitemap.xml` shows your own address;
    - an address that does not exist (e.g. `…/how-french-is-it/test`) sends you back to the home page.
 
 Each time you push to `main`, the site is rebuilt and republished automatically.

@@ -21,7 +21,7 @@ export const ROUTES: RouteDef[] = [
   { path: '/findings', label: 'Findings', title: 'Findings', description: 'Three facts computed from the OECD TiVA data with fixed rules, each with a small chart and a link to the details.' },
   { path: '/explorer', label: 'Explorer', title: 'Explorer', description: 'For France, the Netherlands or Germany, one sector and one year: in which countries was the value of what was bought added?' },
   { path: '/overview', label: 'Overview', title: 'Overview', description: 'All sectors ranked by the share of value added in the country where they were bought, for France, the Netherlands and Germany.' },
-  { path: '/time', label: 'Over time', title: 'Over time', description: 'How the share of value added at home has changed since 1995, for up to three sectors at once.' },
+  { path: '/time', label: 'Over time', title: 'Over time', description: 'How the share of value added in the country where it was bought has changed since 1995, for up to three sectors at once.' },
   { path: '/compare', label: 'Compare', title: 'Compare', description: 'France, the Netherlands and Germany side by side for the same sector and year, and over all published years.' },
   { path: '/method', label: 'Method', title: 'Method', description: 'What value added is, how the shares are calculated from the OECD data, and how the quiz is scored.' },
   { path: '/limitations', label: 'Limitations', title: 'Limitations', description: 'What these figures can and cannot tell you: sectors not brands, extrapolated years, current prices.' },

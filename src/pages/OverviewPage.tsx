@@ -51,7 +51,7 @@ export function OverviewPage() {
           <div className="ranking-totals">
             <h3 id="totals-title">Totals (not ranked with the sectors above)</h3>
             <p className="muted">These groups add several sectors together, so they overlap the detailed sectors.</p>
-            <RankingChart rows={toRows(aggregates)} colour={colour} label={`Totals, ${name}, ${year}`} />
+            <RankingChart rows={toRows(aggregates)} colour={colour} label={`Totals, ${name}, ${year}`} ranked={false} />
           </div>
           <p className="muted">
             Each bar shows the share of the value of that sector’s goods or services bought {place} that was added {place}. The light

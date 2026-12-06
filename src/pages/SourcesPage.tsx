@@ -9,6 +9,8 @@ interface SourceItem {
   title: string;
   url: string;
   note: string;
+  /** Access date when it differs from ACCESSED. */
+  accessed?: string;
 }
 
 const DATA_URL =
@@ -52,8 +54,9 @@ const SOURCES: SourceItem[] = [
   },
   {
     title: 'DGCCRF (Ministry of the Economy) — Le « Fabriqué en France », la garantie de l’origine des produits',
-    url: 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/le-fabrique-en-france-la-garantie-de-lorigine-des-produits',
-    note: 'Lists the types of origin rules (change of tariff heading, minimum value added, maximum share of non-originating materials).',
+    url: 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/le-fabrique-en-france-la-garantie-de-lorigine-des-produits',
+    note: 'Lists the main origin rules (change of customs tariff heading, minimum share of value added in France, maximum share of non-originating materials, specific processing for textiles).',
+    accessed: '6 December 2026',
   },
 ];
 
@@ -75,7 +78,7 @@ export function SourcesPage() {
         title="Sources"
         intro={
           <p>
-            All pages were consulted on {ACCESSED}. The raw data was downloaded on {dataset.meta.downloadedOn}.
+            Pages were consulted on {ACCESSED} unless another date is given. The raw data was downloaded on {dataset.meta.downloadedOn}.
           </p>
         }
       />
@@ -89,7 +92,7 @@ export function SourcesPage() {
               </a>
             </p>
             <p className="small muted">
-              {s.note} Accessed {ACCESSED}.
+              {s.note} Accessed {s.accessed ?? ACCESSED}.
             </p>
           </li>
         ))}

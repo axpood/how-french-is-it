@@ -14,7 +14,7 @@ export interface RankingRow {
  * reached with Tab and opened with Enter. The bar itself is a small SVG drawn on a
  * light 100 % track; the value is always written as text, never shown by colour alone.
  */
-export function RankingChart({ rows, colour, label }: { rows: RankingRow[]; colour: string; label: string }) {
+export function RankingChart({ rows, colour, label, ranked = true }: { rows: RankingRow[]; colour: string; label: string; ranked?: boolean }) {
   return (
     <ol className="ranking" aria-label={label}>
       {rows.map((r, i) => {
@@ -23,7 +23,7 @@ export function RankingChart({ rows, colour, label }: { rows: RankingRow[]; colo
           <li key={r.key} className="ranking__item">
             <a className="ranking__link" href={r.href}>
               <span className="ranking__rank" aria-hidden="true">
-                {i + 1}
+                {ranked ? i + 1 : '–'}
               </span>
               <span className="ranking__label">{r.label}</span>
               <span className="ranking__value">{formatPercent(r.value)}</span>
